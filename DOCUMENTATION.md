@@ -3,7 +3,7 @@
 **Society:** Nyati IRIS Co-operative Housing Society Ltd., NIBM Road, Mohammadwadi, Pune 411060. Buildings: Bellis, Salvia and Yucca (114 flats).
 **Website:** https://nyatiiris.com
 **Accounts:** https://nyatiiris.com/admin.html
-**Software version:** see `CHANGELOG.md` (this document describes version 1.0.0).
+**Software version:** see `CHANGELOG.md` (this document describes version 1.0.1).
 
 This document explains what the system does, where the data lives, how every amount on a bill is calculated, who can see or change what, and how to answer common questions from members, auditors and the Registrar's office.
 
@@ -91,14 +91,14 @@ flowchart LR
   V -->|login, read| FB[(Firebase<br/>Auth + Firestore)]
   A -->|login, read, write| FB
   GA[GitHub Actions<br/>1st of month 06:00 IST] -->|service account| FB
-  H[Hostycare DNS] -->|A records / CNAME| GP
+  H[GoDaddy DNS] -->|A records / CNAME| GP
 ```
 
 | Piece | What it does | Cost |
 |---|---|---|
 | GitHub repository `ChanchalSakardeQH/nyatiiris.com` | Holds all code; `docs/` is the website | Free (public repo) |
 | GitHub Pages | Serves the website from `main` / `docs` | Free |
-| Hostycare | Domain registration and DNS for nyatiiris.com | Domain fee |
+| GoDaddy | Domain registration and DNS for nyatiiris.com (default GoDaddy nameservers) | Domain renewal fee |
 | Firebase project `nyatiiris-xxxxx` | Logins (Authentication) and data (Cloud Firestore, Mumbai) | Free Spark plan |
 | GitHub Actions | Monthly bill run (`.github/workflows/monthly-bills.yml`) | Free for public repos |
 
@@ -832,7 +832,7 @@ Practise once a year in the test copy: move the test copy's own backups out of i
 ## 16. Setting up from scratch
 
 See `README.md` for step-by-step instructions. Summary:
-1. GitHub repo → Settings → Pages → `main` / `docs`; custom domain; Hostycare DNS (four A records 185.199.108–111.153, `www` CNAME `chanchalsakardeqh.github.io`).
+1. GitHub repo → Settings → Pages → `main` / `docs`; custom domain; GoDaddy DNS (parked A record removed, four A records 185.199.108–111.153, `www` CNAME `chanchalsakardeqh.github.io`, GitHub verification TXT kept). Step by step: SETUP.md.
 2. Firebase: Email/Password sign-in; authorised domains (nyatiiris.com, www.nyatiiris.com, chanchalsakardeqh.github.io); Firestore in asia-south1; publish `firestore.rules`.
 3. `docs/assets/js/firebase-config.js`: only the `export const firebaseConfig = {…}` block.
 4. Create committee users; add each UID to `admins`.

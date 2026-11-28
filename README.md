@@ -1,5 +1,6 @@
 # nyatiiris.com – website and society accounts
 
+> **Setting it up: [SETUP.md](SETUP.md)** (GitHub, GoDaddy DNS, Firebase, Google Drive, first day, monthly bills).
 > How it works: [DOCUMENTATION.md](DOCUMENTATION.md). What changed: [CHANGELOG.md](CHANGELOG.md). Test copy: [TESTING.md](TESTING.md).
 
 Website and maintenance accounting for **Nyati IRIS Co-op. Hsg. Soc. Ltd.**, NIBM Road, Mohammadwadi, Pune — three buildings, **Bellis** (floors 1–7), **Salvia** and **Yucca** (floors 1–11), 114 flats.
@@ -8,7 +9,7 @@ Website and maintenance accounting for **Nyati IRIS Co-op. Hsg. Soc. Ltd.**, NIB
 - **Members:** register with Google (flat, mobile, email) → the committee approves → the member accepts the portal agreement and sees their own flat's bills, receipts, balance and documents. Owners, family, tenants and caretakers can each register for a flat.
 - **Accounts (`/admin.html`, committee and staff):** monthly bills, payments with numbered digital receipts (`NI/2026-27/0001`), flat ledgers, corrections, lift costs shared per building, expenses with bill photos, correspondence, membership transfers, recovery notices, financial-year reports, activity trail.
 - **Records in the Society's Google Drive:** every document, bill photo, agreement, unit file and a **full backup of the whole database** (daily by default) are kept in the Society's own Gmail's Drive, in *Nyati IRIS Society Records*. See section 3.
-- **Hosting:** GitHub Pages (from the `docs/` folder). Data and logins: Firebase (free Spark plan). Monthly bills: GitHub Actions. The website itself shows only the software version, not where it is hosted.
+- **Hosting:** GitHub Pages (from the `docs/` folder); the domain `nyatiiris.com` is registered with **GoDaddy**, whose DNS points it at GitHub Pages. Data and logins: Firebase (free Spark plan). Monthly bills: GitHub Actions. The website itself shows only the software version, not where it is hosted.
 
 ```
 docs/                         ← the website (GitHub Pages source: main /docs)
@@ -47,14 +48,20 @@ In `docs/assets/js/defaults.js`:
 
 Everything except `OPENING_DATE` and `SOCIETY_INFO` can also be changed later on the website (**Website** and **Settings** tabs of the accounts page). Replace `docs/assets/img/seal.svg` with the Society's seal if you have it as an image (keep the file name, or change it in `index.html`, `admin.html` and `print.html`).
 
-## 1. Publish the website
+## 1. Publish the website (details: SETUP.md Parts 2–5)
 
 1. Push this folder to the GitHub repo `ChanchalSakardeQH/nyatiiris.com` (branch `main`).
 2. Repo → **Settings → Pages** → Source *Deploy from a branch* → Branch `main`, folder **`/docs`** → Save.
-3. **Custom domain:** `nyatiiris.com` (the file `docs/CNAME` already says so) → Save. Tick **Enforce HTTPS** once it's offered.
-4. At the domain registrar (DNS):
-   - four `A` records for `@`: `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
-   - one `CNAME` record: `www` → `chanchalsakardeqh.github.io`
+3. **GitHub account → Settings → Pages → Add a domain** `nyatiiris.com` → add the TXT record it shows in GoDaddy
+   (`_github-pages-challenge-chanchalsakardeqh`) → **Verify**. Keep that TXT record.
+4. **GoDaddy** (dcc.godaddy.com → My Domains → nyatiiris.com → **DNS**; keep the default nameservers
+   NS03/NS04.DOMAINCONTROL.COM):
+   - **DNS Records:** delete the `A @ Parked` record and any wildcard `*` record; add four `A` records for `@`:
+     `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153` (optionally four `AAAA`:
+     `2606:50c0:8000::153` … `2606:50c0:8003::153`); edit the `www` `CNAME` to `chanchalsakardeqh.github.io`
+   - **Forwarding:** none
+5. Repo → **Settings → Pages → Custom domain:** `nyatiiris.com` (the file `docs/CNAME` already says so) → Save →
+   *DNS check successful* → tick **Enforce HTTPS** once it's offered.
 
 To try it on your PC first: `cd docs` then `python -m http.server 8000` and open http://localhost:8000
 

@@ -3,6 +3,17 @@
 The software version is shown at the foot of the accounts page (`SITE_VERSION` in `docs/assets/js/firebase.js`).
 Update this file and `DOCUMENTATION.md` with every change.
 
+## [1.0.1] – 2026-11-29
+
+### Set-up and documentation
+- The domain `nyatiiris.com` is registered with **GoDaddy** (default GoDaddy nameservers), not Hostycare: README,
+  DOCUMENTATION (hosting diagram and services table) updated.
+- New **SETUP.md**: the complete set-up in order, from pushing to GitHub to GoDaddy DNS (GitHub domain verification TXT,
+  removing GoDaddy's parked A record and forwarding, the four A / four AAAA records, the `www` CNAME, checking with
+  `Resolve-DnsName`), HTTPS, Firebase, the first admin, the Society's Google Drive, the first day in the accounts and
+  the monthly bills, with a troubleshooting table and a checklist.
+- No change to the website's behaviour.
+
 ## [1.0.0] – 2026-11-28
 
 First version for **Nyati IRIS Co-op. Hsg. Soc. Ltd.**, built from the society website and accounts software already
