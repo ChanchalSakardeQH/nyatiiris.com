@@ -1,0 +1,51 @@
+# Changelog – nyatiiris.com
+
+The software version is shown at the foot of the accounts page (`SITE_VERSION` in `docs/assets/js/firebase.js`).
+Update this file and `DOCUMENTATION.md` with every change.
+
+## [1.0.0] – 2026-11-28
+
+First version for **Nyati IRIS Co-op. Hsg. Soc. Ltd.**, built from the society website and accounts software already
+in use at another Pune society (its version 3.36.0), with everything specific to that society taken out.
+
+### The Society
+- Name, address (NIBM Road, Mohammadwadi, Pune), domain `nyatiiris.com` and a placeholder emblem (`docs/assets/img/seal.svg`:
+  an iris with *Bellis · Salvia · Yucca*) everywhere: public site, accounts, bills, receipts, agreements, letters, recovery
+  notices (English and Marathi), emails and the Drive script's PDFs.
+- Society details that change or are not known yet are in one place, `docs/assets/js/defaults.js`: `SOCIETY_INFO`
+  (registration line, address), `DEFAULT_SITE` (email, bank, committee), `OPENING_DATE` and the charge categories. The
+  registration line is shown on the website only once it is filled in (here or in Settings → Society and bank details).
+- The public site reads the address and registration line from the committee's settings once they are saved.
+
+### Buildings and flats
+- Three buildings: **Bellis** (floors 1–7), **Salvia** and **Yucca** (floors 1–11), four flats a floor.
+- `docs/data/dues.json`: the 114 flats with the owners' names from the buildings' name boards (photos of 28 Nov 2026).
+  No amounts. Salvia 804 and Yucca 803 (refuge flats) are not units. Bellis 203 had no name on the board: it starts as
+  *Under verification*.
+- Unit ids `BELLIS-101` … `YUCCA-1104`, shown as *Bellis 101* … *Yucca 1104*. Search finds *1101*, *Yucca 1101* or a name.
+- Adding a flat (Units → Add a unit missing from the list): choose the building and type the flat number.
+- Premises types: residential flat, residential flat used as commercial, commercial office (no shops, hotel terrace).
+
+### Lifts per building
+- Each flat is served by its building's lifts (*Bellis lifts*, *Salvia lifts*, *Yucca lifts*) instead of the other
+  society's C and D wing lifts. Lift expenses (Lift tab, Expenses → recover from bills) and Monthly Maintenance
+  Calculation lines can be shared by one building's flats or by all flats (*All lift units*, one contract for all lifts).
+- MMC template: one lift line per building.
+
+### Billing and accounts
+- Bill numbers use the building initial: `Y1101/01122026`. Receipt numbers: `NI/2026-27/0001`.
+- Starting charge categories *Residential flat* and *Residential flat used as commercial / office* at ₹0 until the
+  committee enters the General Body's rates; Education & Training Fund ₹10 per flat. No penal interest until the General
+  Body fixes it (the suggestion button fills in 12% from 18/07/2026 with a blank resolution date).
+- Opening import: creates the 114 flats at ₹0, *Under verification*, dated `OPENING_DATE` (30 Nov 2026). No one-off bill.
+  Balances come from Tally (Settings → Tally migration) or corrections.
+- Tally ledger names are matched to flats by building and number: `Yucca 1101 …`, `Y-1101 …`, `Bellis 704 …`, `S 903 …`.
+- The other society's earlier-history imports (audited accounts 2011–2018, past committee's receipts) are hidden; the
+  code stays for later use.
+
+### Set-up
+- `firebase-config.js` is empty until the Society's Firebase project is made (README section 2); until then the website
+  works as a public site and the accounts page says it isn't available yet.
+- The monthly bills workflow skips quietly until the `FIREBASE_SERVICE_ACCOUNT` secret is added (instead of failing).
+- `tools/drive-upload/README.md` rewritten as a single first-time installation, including full backups.
+- Unit ids up to 16 characters accepted by the database rules and the Drive script.
