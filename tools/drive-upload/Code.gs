@@ -101,7 +101,7 @@ function config_() {
 function doGet() {
   var test = false;
   try { test = config_().test; } catch (e) { /* not set up */ }
-  return json_({ ok: true, service: 'Nyati IRIS records', version: 16, test: test });
+  return json_({ ok: true, service: 'Nyati IRIS records', version: 17, test: test });
 }
 
 function doPost(e) {
@@ -562,7 +562,7 @@ function committeeUndertaking_(cfg, req, who, team) {
 function undertakingHtml_(u, id) {
   var h = '<html><head><meta charset="utf-8"><style>body{font-family:Arial,Helvetica,sans-serif;font-size:10.5pt;line-height:1.45;color:#1b1f24;margin:18mm 16mm}' +
     'h1{font-size:15pt;margin:0 0 4pt}h2{font-size:11.5pt;margin:12pt 0 4pt}.meta{color:#555;font-size:9pt}li{margin:3pt 0}.box{border:1px solid #999;padding:6pt 8pt;margin:8pt 0}</style></head><body>';
-  h += '<p class="meta">NYATI IRIS CO-OP. HSG. SOC. LTD. · NIBM Road, Mohammadwadi, Pune 411 060</p>';
+  h += '<p class="meta">NYATI IRIS CO-OP. HSG. SOC. LTD. · Regd. No. PNA/PNA/4/HSG (TC)/12415/2012-13 dt. 11th Sep 2012 · S.No.3/3, Mohommadwadi, Hadapsar, Pune – 411060</p>';
   h += '<h1>' + esc_(u.title) + '</h1><p class="meta">Version ' + esc_(u.version) + '</p><p>' + esc_(u.intro) + '</p>';
   h += '<div class="box"><strong>Committee member:</strong> ' + esc_(u.name) + '<br><strong>Post:</strong> ' + esc_(u.role) + (u.unitLabel ? '<br><strong>Unit:</strong> ' + esc_(u.unitLabel) : '') +
     (u.tookOfficeOn ? '<br><strong>Took office:</strong> ' + esc_(fmtDay_(u.tookOfficeOn + 'T12:00:00+05:30')) : '') + '<br><strong>Email:</strong> ' + esc_(u.email) + '</div>';
@@ -894,7 +894,7 @@ function agreementHtml_(v, a) {
   var h = '<html><head><meta charset="utf-8"><style>body{font-family:Arial,Helvetica,sans-serif;font-size:10.5pt;line-height:1.45;color:#1b1f24;margin:18mm 16mm}' +
     'h1{font-size:15pt;margin:0 0 4pt}h2{font-size:11.5pt;margin:12pt 0 4pt}.meta{color:#555;font-size:9pt}.clause{margin:3pt 0}.no{font-weight:bold;margin-right:4pt}' +
     '.box{border:1px solid #999;padding:6pt 8pt;margin:8pt 0}</style></head><body>';
-  h += '<p class="meta">NYATI IRIS CO-OP. HSG. SOC. LTD. · NIBM Road, Mohammadwadi, Pune 411 060</p>';
+  h += '<p class="meta">NYATI IRIS CO-OP. HSG. SOC. LTD. · Regd. No. PNA/PNA/4/HSG (TC)/12415/2012-13 dt. 11th Sep 2012 · S.No.3/3, Mohommadwadi, Hadapsar, Pune – 411060</p>';
   h += '<h1>' + esc_(v.title) + '</h1><p class="meta">Version ' + esc_(a.version) + (v.publishedOn ? ', published ' + esc_(v.publishedOn) : '') + '</p>';
   (v.intro || []).forEach(function (p) { h += '<p>' + esc_(p) + '</p>'; });
   h += '<div class="box"><strong>User:</strong> ' + esc_(a.name) + (a.relation ? ', ' + esc_(rel[a.relation] || a.relation) : '') + '<br><strong>Unit:</strong> ' + esc_(a.unitLabel) +

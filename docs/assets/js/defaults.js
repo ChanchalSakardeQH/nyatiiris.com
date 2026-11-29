@@ -1,6 +1,3 @@
-// Starting values, taken from the Society's printed bill and January 2026 notice.
-// Everything here can be edited later in Admin → Website and Admin → Settings.
-
 // Starting values for Nyati IRIS Co-op. Hsg. Soc. Ltd.
 // Everything here can be edited later in Admin → Website and Admin → Settings; these are used only at first set-up.
 // Fill in what is marked "to be filled in" (registration, bank, committee, rates) before the opening import,
@@ -12,10 +9,11 @@ export const OPENING_DATE = '2026-11-30';
 /** Society details used where no setting exists yet (agreements, letters, notices, the Drive script's PDFs). */
 export const SOCIETY_INFO = {
   name: 'Nyati IRIS Co-operative Housing Society Ltd.',
-  nameCaps: 'NYATI IRIS CO-OPERATING HOUSING SOCIETY LIMITED',
+  nameCaps: 'NYATI IRIS CO-OPERATIVE HOUSING SOCIETY LIMITED',
   short: 'Nyati IRIS',
-  regd: 'PNA/PNA/4/HSG (TC)/12415/2012-13 dt.11th Sep 2012',  // to be filled in, e.g. 'Regd. No. PNA/PNA(…)/HSG/(TC)/…/…'
-  address: 'S.No.3/3, Mohommadwadi, Hadapsar, Pune – 411060. Phone Number: +91 8605396050',
+  regd: 'Regd. No. PNA/PNA/4/HSG (TC)/12415/2012-13 dt. 11th Sep 2012',
+  address: 'S.No.3/3, Mohommadwadi, Hadapsar, Pune – 411060',
+  phone: '+91 8605396050',
   buildings: 'Bellis, Salvia and Yucca'
 };
 
@@ -27,7 +25,7 @@ export const DEFAULT_SITE = {
     address: SOCIETY_INFO.address,
     email: 'iris.nyati.society@gmail.com', // the Society's Gmail: owns the Firebase project and the records Drive
     website: 'www.nyatiiris.com',
-    contactNo: ''
+    contactNo: SOCIETY_INFO.phone   // printed on bills and the Contact page
   },
   bank: { name: '', accountName: SOCIETY_INFO.nameCaps, accountNo: '', ifsc: '' },
   committee: [
@@ -90,7 +88,7 @@ export const MMC_TEMPLATE = {
 };
 
 export const DEFAULT_BILLING = {
-  method: 'agm',            // 'agm' = AGM 2015 category rates; 'mmc' = calculated as per 2026 Rules
+  method: 'agm',            // 'agm' = fixed rates per charge category; 'mmc' = calculated as per 2026 Rules
   mmc: MMC_TEMPLATE,
   categories: AGM_2015_CATEGORIES,
   interestRatePA: 0,        // 0 = no penal interest; maximum 12% simple p.a. (MCS Rules as amended 2026)

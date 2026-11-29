@@ -1,9 +1,9 @@
 # nyatiiris.com – website and society accounts
 
 > **Setting it up: [SETUP.md](SETUP.md)** (GitHub, GoDaddy DNS, Firebase, Google Drive, first day, monthly bills).
-> How it works: [DOCUMENTATION.md](DOCUMENTATION.md). What changed: [CHANGELOG.md](CHANGELOG.md). Test copy: [TESTING.md](TESTING.md).
+> What is configured where: [CONFIG.md](CONFIG.md). How it works: [DOCUMENTATION.md](DOCUMENTATION.md). What changed: [CHANGELOG.md](CHANGELOG.md). Test copy: [TESTING.md](TESTING.md).
 
-Website and maintenance accounting for **Nyati IRIS Co-op. Hsg. Soc. Ltd.**, NIBM Road, Mohammadwadi, Pune — three buildings, **Bellis** (floors 1–7), **Salvia** and **Yucca** (floors 1–11), 114 flats.
+Website and maintenance accounting for **Nyati IRIS Co-op. Hsg. Soc. Ltd.**, Mohammadwadi, Hadapsar, Pune — three buildings, **Bellis** (floors 1–7), **Salvia** and **Yucca** (floors 1–11), 114 flats.
 
 - **Website (public):** Home, About, Maintenance dues (names shown, amounts hidden behind the eye button), Notices, Committee, Library, Contact.
 - **Members:** register with Google (flat, mobile, email) → the committee approves → the member accepts the portal agreement and sees their own flat's bills, receipts, balance and documents. Owners, family, tenants and caretakers can each register for a flat.
@@ -38,9 +38,10 @@ In `docs/assets/js/defaults.js`:
 
 | What | Where | Now |
 |---|---|---|
-| Registration number line | `SOCIETY_INFO.regd` | empty (not shown until filled) |
-| Address with PIN | `SOCIETY_INFO.address` | `NIBM Road, Mohammadwadi, Pune 411 060` – check the PIN |
-| Society's Gmail | `DEFAULT_SITE.society.email` | empty |
+| Registration number line | `SOCIETY_INFO.regd` | `Regd. No. PNA/PNA/4/HSG (TC)/12415/2012-13 dt. 11th Sep 2012` |
+| Address with PIN | `SOCIETY_INFO.address` | `S.No.3/3, Mohommadwadi, Hadapsar, Pune – 411060` |
+| Society phone (bills, Contact page) | `SOCIETY_INFO.phone` | `+91 8605396050` |
+| Society's Gmail | `DEFAULT_SITE.society.email` | `iris.nyati.society@gmail.com` |
 | Bank name, account no., IFSC | `DEFAULT_SITE.bank` | empty |
 | Chairman, Secretary, Treasurer | `DEFAULT_SITE.committee` | empty |
 | Opening balance date | `OPENING_DATE` | `2026-11-30` (first bills: December 2026) |

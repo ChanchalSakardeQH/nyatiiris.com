@@ -7,6 +7,13 @@
 import { toJSONValue, fromJSONValue } from './unitfiles.js';
 
 export const SETTINGS_FORMAT = 'nyati-iris-settings';
+/**
+ * Settings files of other societies' websites built on the same software. From such a file only the Rules, GRs and
+ * forms library is taken (its files are copied into this Society's Drive); nothing else of theirs is ever imported.
+ */
+export const OTHER_SOCIETY_FORMATS = { 'sunshree-suntec-settings': 'Sunshree Suntec' };
+/** Words that show an entry is about that other society itself (left unticked, marked, for the committee to judge). */
+export const OTHER_SOCIETY_WORDS = /sunshree|suntec|सनश्री|सनटेक/i;
 
 /** Single documents, in the order shown. */
 export const SETTINGS_DOCS = [
@@ -68,8 +75,22 @@ export async function collectSettings(fb, { siteVersion, project, byName }) {
 }
 
 export function checkSettingsFile(data) {
-  if (!data || data.format !== SETTINGS_FORMAT || !Array.isArray(data.items)) throw new Error('This is not a website settings file.');
-  return data;
+  if (!data || !Array.isArray(data.items)) throw new Error('This is not a website settings file.');
+  if (data.format === SETTINGS_FORMAT) return data;
+  const from = OTHER_SOCIETY_FORMATS[data.format];
+  if (!from) throw new Error('This is not a website settings file.');
+  // Another society's file: keep only its library entries.
+  // Its project, site version and other settings are not kept: only the library entries go further, and only what
+  // describes the document (not who added it there).
+  const items = data.items.filter((i) => typeof i.path === 'string' && i.path.startsWith('libraryDocs/') && !i.data?.removed)
+    .map((i) => {
+      const d = { ...i.data };
+      for (const k of ['addedBy', 'addedByName', 'addedAt', 'updatedBy', 'updatedByName', 'updatedAt', 'indexedAt']) delete d[k];
+      const { id: _drop, ...file } = d.file || {};
+      return { ...i, data: d.file ? { ...d, file } : d, mentionsOther: OTHER_SOCIETY_WORDS.test(JSON.stringify(d)) };
+    });
+  if (!items.length) throw new Error('This settings file has no library documents.');
+  return { format: SETTINGS_FORMAT, formatVersion: 1, exportedAt: data.exportedAt, items, foreign: true };
 }
 
 /**
@@ -95,8 +116,11 @@ export function compareSettings(current, backup, project) {
   });
 }
 
-/** Writes the chosen items from the settings file (each replaced as it was in the file). */
-export async function restoreSettings(fb, backup, paths, onStep) {
+/**
+ * Writes the chosen items from the settings file (each replaced as it was in the file). For another society's
+ * library entries, adopt(entry) first copies the file into this Society's Drive and returns the new file.
+ */
+export async function restoreSettings(fb, backup, paths, onStep, { adopt, who } = {}) {
   const { F, db } = fb, want = new Set(paths), done = [], failed = [];
   // Times go back as Firestore times (a Date would also do; this keeps them exact everywhere).
   const back = (v) => { const x = fromJSONValue(v); return F.Timestamp?.fromDate ? toTs(x, F.Timestamp) : x; };
@@ -104,7 +128,16 @@ export async function restoreSettings(fb, backup, paths, onStep) {
     onStep?.(labelFor(it.path, it.data));
     try {
       const [col, id] = it.path.split('/');
-      await F.setDoc(F.doc(db, col, id), back(it.data));
+      let data = it.data;
+      if (backup.foreign) {
+        if (col !== 'libraryDocs') throw new Error('Only library documents are taken from another society’s file.');
+        data = { ...data, addedBy: who?.uid || '', addedByName: who?.name || '', importedAt: new Date().toISOString() };
+        if (data.file) {
+          if (!adopt) throw new Error('The Society’s Google Drive isn’t connected.');
+          data.file = await adopt(data);
+        }
+      }
+      await F.setDoc(F.doc(db, col, id), back(data));
       for (const s of it.sub || []) await F.setDoc(F.doc(db, col, id, SETTINGS_COLLECTIONS.find((c) => c.col === col).sub, s.id), back(s.data));
       done.push(it.path);
     } catch (err) { failed.push({ path: it.path, error: err?.message || String(err) }); }

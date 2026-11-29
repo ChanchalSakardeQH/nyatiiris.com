@@ -226,7 +226,7 @@ Tick each line. If anything differs from **Expected**, note the step and send a 
 ### Page start check
 | # | Do | Expected |
 |---|---|---|
-| 1 | After uploading, open the accounts page and press Ctrl + F5 | Accounts open; footer *Software version 1.0.4* |
+| 1 | After uploading, open the accounts page and press Ctrl + F5 | Accounts open; footer *Software version 1.0.7* |
 | 2 | (Test copy only) rename `assets/js/signin.js` on the test copy, open the accounts page, wait 12 s | *The page didn't start*, naming the missing file; rename it back |
 
 ### Activity trail — on the test copy

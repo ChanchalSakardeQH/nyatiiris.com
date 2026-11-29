@@ -1,9 +1,9 @@
 # Nyati IRIS CHS – Website and Accounts: How It Works
 
-**Society:** Nyati IRIS Co-operative Housing Society Ltd., NIBM Road, Mohammadwadi, Pune 411060. Buildings: Bellis, Salvia and Yucca (114 flats).
+**Society:** Nyati IRIS Co-operative Housing Society Ltd., S.No.3/3, Mohommadwadi, Hadapsar, Pune – 411060. Buildings: Bellis, Salvia and Yucca (114 flats).
 **Website:** https://nyatiiris.com
 **Accounts:** https://nyatiiris.com/admin.html
-**Software version:** see `CHANGELOG.md` (this document describes version 1.0.4).
+**Software version:** see `CHANGELOG.md` (this document describes version 1.0.7).
 
 This document explains what the system does, where the data lives, how every amount on a bill is calculated, who can see or change what, and how to answer common questions from members, auditors and the Registrar's office.
 
@@ -935,3 +935,22 @@ The software applies the rates and options the committee enters. It does not dec
 | MMC | Monthly Maintenance Calculation as per the 2026 Rules |
 | Override | Amount fixed for one unit that replaces the calculated amount |
 | UTR | Unique transaction reference for NEFT / IMPS / UPI |
+
+## Importing the library from another society's website
+
+Both societies use the same Acts, Rules, GRs and forms. To copy the other society's library once, **without sharing
+anything between the two Google Drives**:
+
+1. On the other society's website (committee): **Settings → Download the settings file**.
+2. In the other society's Google Drive: right-click *… Society Records → Library* → **Download**. Google makes a zip;
+   unzip it on the same computer.
+3. On nyatiiris.com/admin.html (committee or Website administrator): **Settings → Restore from a file…** → choose the
+   settings file. Only its library documents are listed (its project name, version and every other setting in that
+   file are ignored and nothing of them is kept). Entries that name the other society are marked *Mentions the other
+   society by name* — leave those unticked.
+4. **Choose the Library folder…** → the unzipped *Library* folder. The page says how many documents' files it found
+   (matched by file name and size).
+5. Tick the documents → **Restore the ticked items**. Each file is uploaded into *Nyati IRIS Society Records →
+   Library → <category>*, and the entry and its searchable words are added with you as *added by*.
+6. Delete the downloaded settings file and zip afterwards: the settings file also holds the other society's bank and
+   rate details.

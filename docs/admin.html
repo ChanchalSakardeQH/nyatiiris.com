@@ -1656,6 +1656,11 @@
           <h3 id="sb-c-title">Compare</h3>
           <p class="small-note" id="sb-c-note"></p>
           <div class="table-scroll"><table class="sb-table"><thead><tr><th><input type="checkbox" id="sb-all" aria-label="Tick all that differ"></th><th>Setting</th><th>Compared with the website now</th></tr></thead><tbody id="sb-rows"></tbody></table></div>
+          <div class="callout" id="sb-lib-files" hidden>
+            <p><strong>The documents themselves.</strong> In the other society’s Google Drive, right-click its <em>Library</em> folder → <strong>Download</strong>, unzip it on this computer, then choose the unzipped <em>Library</em> folder here. Each ticked document’s file is found there by its name and saved in this Society’s Drive. Nothing is shared between the two Drives.</p>
+            <label class="btn file-btn">Choose the Library folder…<input type="file" id="sb-lib-dir" webkitdirectory multiple hidden></label>
+            <span class="small-note" id="sb-lib-status"></span>
+          </div>
           <p class="small-note">Ticked items are put back exactly as they are in the file. Before anything is written, the present settings are saved in the Drive (and downloaded), so this can be undone.</p>
           <div class="form-actions"><button class="btn btn-primary" type="button" id="sb-restore" disabled>Restore the ticked items</button><button class="btn" type="button" id="sb-close">Close</button></div>
         </div>
@@ -1788,7 +1793,7 @@
         <div class="form-actions"><button class="btn btn-primary" type="submit">Save details</button></div>
       </form>
     </section>
-    <p class="muted mt" id="version-note">Software version 1.0.4</p>
+    <p class="muted mt" id="version-note">Software version 1.0.7</p>
   </main>
 
   <script src="assets/js/startcheck.js"></script>

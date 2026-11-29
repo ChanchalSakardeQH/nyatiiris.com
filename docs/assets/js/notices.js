@@ -8,6 +8,7 @@
  *   recorded: { unitId: 'OUT/2026-27/0012' }, createdBy, createdByName, createdAt }
  */
 import { esc } from './data.js';
+import { SOCIETY_INFO } from './defaults.js';
 import { money, ddmmyyyy, amountInWords } from './billing-core.js';
 
 const DEV = '०१२३४५६७८९';
@@ -57,7 +58,7 @@ export function noticePages(run, u, site, head) {
     ${head}
     <div class="n-top"><span><b>नोंदणीकृत टपालाद्वारे</b> (BY REGISTERED POST)</span><span>दिनांक: <b>${asOn}</b></span></div>
     <p class="n-ref">संदर्भ क्र.: ${esc(ref)}</p>
-    <p>प्रति,<br>सभासद नाव: <b>${esc(u.name || '')}</b><br>युनिट नं.: <b>${unitAddrMr}</b><br>न्याती आयरिस को-ऑप. हौसिंग सोसायटी लि.<br>NIBM रोड, महंमदवाडी, पुणे – 411060</p>
+    <p>प्रति,<br>सभासद नाव: <b>${esc(u.name || '')}</b><br>युनिट नं.: <b>${unitAddrMr}</b><br>न्याती आयरिस को-ऑप. हौसिंग सोसायटी लि.<br>स. नं. 3/3, महंमदवाडी, हडपसर, पुणे – 411060</p>
     <p class="n-sub"><b>विषय:</b> ${esc(run.titleMr || 'थकित सोसायटी मेंटेनन्स भरणा – अंतिम वसुली नोटीस')}</p>
     <p>महोदय / महोदया,</p>
     <p>सोसायटीच्या नोंदीप्रमाणे आपल्या युनिट नं. <b>${unitAddrMr}</b> वर दिनांक <b>${asOn}</b> पर्यंत <b>${rs(u.amount)}</b> इतकी मेंटेनन्स थकबाकी बाकी आहे${billRefMr}. संबंधित डिमांड बिल व थकबाकीचे सविस्तर विवरण या पत्रासोबत जोडलेले आहे.</p>
@@ -76,7 +77,7 @@ export function noticePages(run, u, site, head) {
     ${head}
     <div class="n-top"><span><b>BY REGISTERED POST</b></span><span>Date: <b>${asOn}</b></span></div>
     <p class="n-ref">Ref. No.: ${esc(ref)}</p>
-    <p>To,<br>Member Name: <b>${esc(u.name || '')}</b><br>Unit No.: <b>${unitAddrEn}</b><br>Nyati IRIS Co-operative Housing Society Ltd.<br>NIBM Road, Mohammadwadi, Pune – 411060</p>
+    <p>To,<br>Member Name: <b>${esc(u.name || '')}</b><br>Unit No.: <b>${unitAddrEn}</b><br>Nyati IRIS Co-operative Housing Society Ltd.<br>${esc(SOCIETY_INFO.address)}</p>
     <p class="n-sub"><b>Subject:</b> ${esc(run.title || 'Final Recovery Notice – Outstanding Society Maintenance Dues')}</p>
     <p>Respected Member,</p>
     <p>As per society records, your Unit No. <b>${unitAddrEn}</b> has outstanding maintenance dues of <b>${rs(u.amount)}</b> (${esc(amountInWords(Math.round(u.amount)).replace(/\.$/, ''))}) up to <b>${asOn}</b>${billRefEn}. The detailed demand bill and the statement of how it is worked out are enclosed for your reference.</p>

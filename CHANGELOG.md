@@ -3,6 +3,41 @@
 The software version is shown at the foot of the accounts page (`SITE_VERSION` in `docs/assets/js/firebase.js`).
 Update this file and `DOCUMENTATION.md` with every change.
 
+## [1.0.7] – 2026-11-29
+
+- **Library import without sharing Drives.** The other society's documents are no longer copied from its Drive (the
+  Drive script's `libraryAdopt` is removed). Instead, after choosing the other society's settings file, choose the
+  *Library* folder downloaded (and unzipped) from its Drive: each ticked entry's file is found there by name and size
+  and uploaded into this Society's Library. See DOCUMENTATION → *Importing the library from another society's website*.
+- From that settings file only the library entries are read; its format name, project, version and all other settings
+  are dropped as soon as it is opened, and the entries lose their old *added by* / *updated by* and Drive file ids.
+  Nothing on this website names the other society: no *imported from* label. Entries whose text names it are marked
+  *Mentions the other society by name*.
+- Drive script: no new action needed (uploads use the existing library upload). The script from 1.0.6 stays valid;
+  pasting this one just removes the unused action.
+
+## [1.0.6] – 2026-11-29
+
+- **The Society's details** (from the committee): name, *Regd. No. PNA/PNA/4/HSG (TC)/12415/2012-13 dt. 11th Sep 2012*,
+  address *S.No.3/3, Mohommadwadi, Hadapsar, Pune – 411060*, phone *+91 8605396050* (now `SOCIETY_INFO.phone`, printed
+  on bills and the Contact page, instead of inside the address), Firebase project `nyati-iris` in `firebase-config.js`.
+  `nameCaps` corrected to *CO-OPERATIVE* (was *CO-OPERATING*).
+- Used on the home and About pages, the footer, recovery notices (English and Marathi address), and the headers of the
+  PDFs the Drive script makes (agreements, undertakings).
+- New **CONFIG.md**: every file and outside setting that holds Nyati IRIS values. Update zips now carry
+  `firebase-config.js` and `defaults.js` filled in.
+- **Paste the new Code.gs and deploy a new version** (PDF header only). No rules change.
+
+## [1.0.5] – 2026-11-29
+
+- **Library from Sunshree Suntec.** Settings → *Restore from a file…* now also accepts the settings file downloaded
+  from the Sunshree Suntec website. From it, **only the Rules, GRs and forms library** is shown and can be imported
+  (nothing else of that society's). Tick the documents wanted → *Restore*: each document's file is copied into this
+  Society's Drive (Library/<category>), and its catalogue entry and searchable words are added, marked
+  *imported from Sunshree Suntec library*, with the importer as *added by*.
+- Drive script version 17: `libraryAdopt` copies a file shared with the Society's account into its Library (once per
+  source file). **Paste the new Code.gs and deploy a new version.** No rules change.
+
 ## [1.0.4] – 2026-11-29
 
 - **Member emails held until launch.** Drive script: unless the Script property `MEMBER_EMAILS` is `on`, every email

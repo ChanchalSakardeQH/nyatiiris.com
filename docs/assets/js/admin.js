@@ -5204,8 +5204,13 @@ function wireFullBackups() {
 let ufrFound = null;
 /* ---------- Settings: the website's settings as a file (3.26) ---------- */
 const SB_NEEDED = 14;
-let sbFile = null, sbRows = [];
+let sbFile = null, sbRows = [], sbLibFiles = new Map();
 const sbMsg = (t, ok = true) => { const m = $('#sb-msg'); m.className = `form-msg${ok ? ' ok' : ''}`; m.textContent = t; };
+/** The downloaded file for a library entry: same name (and the same size, when several have that name). */
+function sbLibFind(file) {
+  const list = sbLibFiles.get(String(file?.name || '').toLowerCase()) || [];
+  return list.find((f) => file.size && f.size === file.size) || list[0] || null;
+}
 async function sbCurrent() { return collectSettings(fb, { siteVersion: SITE_VERSION, project: PROJECT_ID, byName: me?.name || '' }); }
 async function sbToDrive(data, note = '') {
   await loadDriveCfg(fb);
@@ -5220,13 +5225,19 @@ async function sbCompare(data, sourceName) {
   sbFile = checkSettingsFile(data);
   sbMsg('Reading the website’s settings to compare…');
   const now = await sbCurrent();
+  // Another society's file: compare the library only (their other settings are never shown or imported).
+  if (sbFile.foreign) now.items = now.items.filter((i) => sbFile.items.some((b) => b.path === i.path));
   sbRows = compareSettings(now, sbFile, PROJECT_ID);
   const nd = sbRows.filter((r) => r.status === 'different' || r.status === 'missing').length;
-  $('#sb-c-title').textContent = `Compare: ${sourceName}`;
-  $('#sb-c-note').textContent = `Saved ${new Date(sbFile.exportedAt).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', day: '2-digit', month: '2-digit', year: 'numeric', hour: 'numeric', minute: '2-digit' })}${sbFile.by ? ` by ${sbFile.by}` : ''}, website version ${sbFile.siteVersion || '?'}${sbFile.project && sbFile.project !== PROJECT_ID ? `, from ANOTHER site (${sbFile.project})` : ''}. ${nd ? `${nd} item${nd === 1 ? '' : 's'} differ.` : 'Everything is the same as on the website now.'}`;
+  $('#sb-c-title').textContent = sbFile.foreign ? `Library documents from another society’s settings file: ${sourceName}` : `Compare: ${sourceName}`;
+  for (const r of sbRows) r.mentionsOther = Boolean(sbFile.items.find((b) => b.path === r.path)?.mentionsOther);
+  $('#sb-lib-files').hidden = !sbFile.foreign; sbLibFiles = new Map(); $('#sb-lib-status').textContent = '';
+  $('#sb-c-note').textContent = sbFile.foreign
+    ? `${sbFile.items.length} library document${sbFile.items.length === 1 ? '' : 's'} in the file. Only these are taken from it; nothing else in that file is read or kept. Tick those that apply to this Society.`
+    : `Saved ${new Date(sbFile.exportedAt).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', day: '2-digit', month: '2-digit', year: 'numeric', hour: 'numeric', minute: '2-digit' })}${sbFile.by ? ` by ${sbFile.by}` : ''}, website version ${sbFile.siteVersion || '?'}${sbFile.project && sbFile.project !== PROJECT_ID ? `, from ANOTHER site (${sbFile.project})` : ''}. ${nd ? `${nd} item${nd === 1 ? '' : 's'} differ.` : 'Everything is the same as on the website now.'}`;
   $('#sb-rows').innerHTML = sbRows.map((r, i) => { const can = r.status === 'different' || r.status === 'missing';
     return `<tr><td>${can ? `<input type="checkbox" data-sb="${i}" aria-label="Restore ${esc(r.label)}">` : ''}</td><td>${esc(r.label)}<span class="sub">${esc(r.path)}</span></td>
-      <td><span class="sb-st ${r.status}">${esc(SB_TEXT[r.status])}</span>${r.changed.length && r.status !== 'extra' ? `<span class="sub">Changed: ${esc(r.changed.slice(0, 8).join(', '))}${r.changed.length > 8 ? '…' : ''}</span>` : ''}</td></tr>`; }).join('');
+      <td><span class="sb-st ${r.status}">${esc(SB_TEXT[r.status])}</span>${r.mentionsOther ? '<span class="sub"><strong>Mentions the other society by name:</strong> check before importing.</span>' : ''}${r.changed.length && r.status !== 'extra' ? `<span class="sub">Changed: ${esc(r.changed.slice(0, 8).join(', '))}${r.changed.length > 8 ? '…' : ''}</span>` : ''}</td></tr>`; }).join('');
   $('#sb-all').checked = false;
   $('#sb-compare').hidden = false; $('#sb-restore').disabled = true;
   sbMsg('');
@@ -5263,7 +5274,14 @@ function wireSettingsBackup() {
   const ticked = () => $$('#sb-rows [data-sb]:checked').map((x) => sbRows[Number(x.dataset.sb)]);
   $('#sb-rows').addEventListener('change', () => { $('#sb-restore').disabled = !ticked().length; });
   $('#sb-all').addEventListener('change', (e) => { $$('#sb-rows [data-sb]').forEach((x) => (x.checked = e.target.checked)); $('#sb-restore').disabled = !ticked().length; });
-  $('#sb-close').addEventListener('click', () => { $('#sb-compare').hidden = true; sbFile = null; });
+  $('#sb-close').addEventListener('click', () => { $('#sb-compare').hidden = true; sbFile = null; sbLibFiles = new Map(); });
+  $('#sb-lib-dir').addEventListener('change', (e) => {
+    sbLibFiles = new Map();
+    for (const f of e.target.files) { const k = f.name.toLowerCase(); sbLibFiles.set(k, [...(sbLibFiles.get(k) || []), f]); }
+    const withFile = sbFile?.items.filter((b) => b.data?.file) || [];
+    const found = withFile.filter((b) => sbLibFind(b.data.file)).length;
+    $('#sb-lib-status').textContent = `${e.target.files.length} files chosen: ${found} of the ${withFile.length} documents’ files found${found < withFile.length ? `. Not found: ${withFile.filter((b) => !sbLibFind(b.data.file)).map((b) => b.data.file.name).slice(0, 5).join(', ')}${withFile.length - found > 5 ? '…' : ''}` : '.'}`;
+  });
   $('#sb-restore').addEventListener('click', (e) => busy(e.currentTarget, async () => {
     const pick = ticked();
     if (!pick.length || !confirm(`Put back ${pick.length} setting${pick.length === 1 ? '' : 's'} as in the file?\n\n${pick.map((r) => `• ${r.label}`).join('\n')}`)) return;
@@ -5274,7 +5292,23 @@ function wireSettingsBackup() {
       let where = '';
       try { const f = await sbToDrive(before, 'Before restore'); where = `in the Drive as ${f.name}`; }
       catch (err) { await sbDownload(before, settingsFileName().replace('.json', ' before restore.json')); where = 'as a downloaded file (the Drive copy could not be saved)'; }
-      const r = await restoreSettings(fb, sbFile, pick.map((x) => x.path), (label) => sbMsg(`Restoring: ${label}…`));
+      let adopt;
+      if (sbFile.foreign) {
+        await loadDriveCfg(fb);
+        if (!driveReady()) throw new Error('Connect the Society’s Google Drive first (Expenses → Set-up): the documents are saved in it.');
+        const need = pick.map((r) => sbFile.items.find((b) => b.path === r.path)).filter((b) => b?.data?.file);
+        if (need.length && !sbLibFiles.size) throw new Error('Choose the downloaded Library folder first (above), so the documents’ files can be saved.');
+        adopt = async (d) => {
+          const f = sbLibFind(d.file);
+          if (!f) throw new Error(`“${d.file.name}” isn’t in the chosen folder`);
+          const mime = LIB_TYPES[f.type] ? f.type : (Object.entries(LIB_TYPES).find(([, x]) => x === extOf(f.name))?.[0] || d.file.mime || '');
+          if (!LIB_TYPES[mime]) throw new Error(`“${f.name}” is not a PDF, Word, Excel, text file or photo`);
+          if (f.size > LIB_MAX_BYTES) throw new Error(`“${f.name}” is larger than 30 MB`);
+          return (await driveCall(fb, 'upload', { kind: 'library', category: d.category || 'Other', name: f.name, mimeType: mime, data: await toBase64(f),
+            note: [d.number, d.issuer].filter(Boolean).join(', ') })).file;
+        };
+      }
+      const r = await restoreSettings(fb, sbFile, pick.map((x) => x.path), (label) => sbMsg(`${sbFile.foreign ? 'Copying' : 'Restoring'}: ${label}…`), { adopt, who: { uid, name: me?.name || '' } });
       sbMsg(`${r.done.length} setting${r.done.length === 1 ? '' : 's'} restored. The settings as they were just before are saved ${where}.${r.failed.length ? ` Not restored: ${r.failed.map((x) => `${x.path} (${x.error})`).join('; ')}.` : ''} Reload the page to use them.`, !r.failed.length);
       $('#sb-compare').hidden = true;
     } catch (err) { sbMsg(errorText(err), false); }
