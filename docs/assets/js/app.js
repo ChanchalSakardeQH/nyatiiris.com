@@ -5,6 +5,7 @@ import { checkSitePause } from './sitepause.js';
 initOfflineUi();
 import { maskAmount } from './billing-core.js';
 import { DEFAULT_SITE } from './defaults.js';
+import { noticeFileBlob, attSize } from './noticefiles.js';
 
 const TABS = ['home', 'about', 'dues', 'notices', 'committee', 'library', 'contact', 'member'];
 const $ = (s, el = document) => el.querySelector(s);
@@ -359,7 +360,28 @@ loadSiteContent().then((site) => {
       <time datetime="${esc(n.date)}">${fmtDate(n.date)}</time>
       <h2>${esc(n.title)}</h2>
       ${(n.body || []).map(noticeBlock).join('')}
+      ${n.attachments?.length ? `<ul class="notice-files">${n.attachments.map((a) => `<li><button class="btn btn-small" type="button" data-notice-file="${esc(n.id)}|${esc(a.id)}">📎 ${esc(a.name)} <span class="muted">(${a.mime === 'application/pdf' ? 'PDF' : 'image'}, ${attSize(a.bytes)})</span></button></li>`).join('')}</ul>` : ''}
     </article>`).join('') || '<p class="empty">No notices yet.</p>';
+  // 1.0.9: open an attachment (anyone may: notices are public).
+  $('#notice-list').addEventListener('click', async (e) => {
+    const b = e.target.closest('[data-notice-file]');
+    if (!b) return;
+    const [nid, aid] = b.dataset.noticeFile.split('|');
+    const att = list.find((x) => x.id === nid)?.attachments?.find((x) => x.id === aid);
+    if (!att) return;
+    const win = window.open('', '_blank');   // opened now, while the click counts, so it isn't blocked
+    const label = b.innerHTML;
+    b.disabled = true; b.textContent = 'Opening…';
+    try {
+      const fb = await initFirebase();
+      if (!fb) throw new Error('The attachment can’t be opened right now.');
+      const url = URL.createObjectURL(await noticeFileBlob(fb, att));
+      if (win) win.location.href = url;
+      else { const a = document.createElement('a'); a.href = url; a.download = att.name; a.click(); }
+      setTimeout(() => URL.revokeObjectURL(url), 60000);
+    } catch (err) { if (win) win.close(); alert(err?.message || String(err)); }
+    finally { b.disabled = false; b.innerHTML = label; }
+  });
   initNoticeCalendar(list);
 
   const n = list[0];

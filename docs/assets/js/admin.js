@@ -37,6 +37,7 @@ import { TRANSFER_TYPES, DEFAULT_CHECKLISTS, caseProgress, openLetter, LETTERS, 
 import { FORMS, CHECKLIST_FORMS, formKeyOf, formLine, guideOf } from './forms.js';
 import { PAUSE_DEFAULT } from './sitepause.js';
 import { interestClauses, DEFAULT_PREVIOUS } from './notices.js';
+import { uploadNoticeFile, deleteNoticeFile, checkNoticeFile, NOTICE_FILES_MAX } from './noticefiles.js';
 import { collectSettings, checkSettingsFile, compareSettings, restoreSettings, settingsFileName } from './settingsbackup.js';
 import { LIB_CATEGORIES, LIB_LANGS, LIB_TYPES, LIB_MAX_BYTES, pdfWords, wordList, saveIndex, setIndexPublic, loadIndex, forgetIndex, searchLibrary, fmtSize, extOf } from './library.js';
 import { POSTS, SINGLE_POSTS, M20_DAYS, DEFAULT_UNDERTAKING, m20Status, undertakingFor, addYears, addDays as cAddDays } from './committee.js';
@@ -3392,7 +3393,7 @@ async function saveSite(patch) {
 function renderNoticeAdmin() {
   const list = [...(site.notices || [])].sort((a, b) => b.date.localeCompare(a.date));
   $('#notice-admin-list').innerHTML = list.map((n) => `<div class="notice-admin">
-    <div><p><strong>${esc(n.title)}</strong></p><p class="muted">${fmtDate(n.date)}: ${esc(n.summary)}</p></div>
+    <div><p><strong>${esc(n.title)}</strong></p><p class="muted">${fmtDate(n.date)}: ${esc(n.summary)}${n.attachments?.length ? ` · 📎 ${n.attachments.map((a) => esc(a.name)).join(', ')}` : ''}</p></div>
     <button class="btn btn-small btn-danger" type="button" data-del-notice="${esc(n.id)}">Remove</button></div>`).join('')
     || '<p class="muted">No notices published yet.</p>';
 }
@@ -3563,20 +3564,33 @@ function wireWebsite() {
     if (!fd.get('title') || !fd.get('summary') || !body.length) return setMsg(nf, 'Fill in the title, summary and full text.');
     await busy($('button', nf), async () => {
       try {
-        const notice = { id: `n${Date.now()}`, date: String(fd.get('date')), title: String(fd.get('title')).trim(), summary: String(fd.get('summary')).trim(), body };
+        const date = String(fd.get('date'));
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) throw new Error('Choose the notice’s date.');
+        const files = [...(nf.elements.namedItem('files')?.files || [])];
+        if (files.length > NOTICE_FILES_MAX) throw new Error(`Attach at most ${NOTICE_FILES_MAX} files.`);
+        files.forEach(checkNoticeFile);
+        const notice = { id: `n${Date.now()}`, date, title: String(fd.get('title')).trim(), summary: String(fd.get('summary')).trim(), body };
+        // 1.0.9: attachments are saved first, then the notice that lists them.
+        const attachments = [];
+        for (const [i, f] of files.entries()) {
+          attachments.push(await uploadNoticeFile(fb, f, notice.id, (k, n) => setMsg(nf, `Attaching ${i + 1} of ${files.length}: ${esc(f.name)} (${k} of ${n})…`, true)));
+        }
+        if (attachments.length) notice.attachments = attachments;
         await saveSite({ notices: [...(site.notices || []), notice] });
         nf.reset();
         nf.date.value = todayIST();
         renderNoticeAdmin();
-        setMsg(nf, 'Notice published on the website.', true);
+        setMsg(nf, `Notice published on the website${notice.attachments ? `, with ${notice.attachments.length} attachment${notice.attachments.length === 1 ? '' : 's'}` : ''}.`, true);
       } catch (err) { setMsg(nf, esc(errorText(err))); }
     });
   });
   $('#notice-admin-list').addEventListener('click', async (e) => {
     const b = e.target.closest('[data-del-notice]');
-    if (!b || !confirm('Remove this notice from the website?')) return;
+    if (!b || !confirm('Remove this notice (and its attachments) from the website?')) return;
     try {
+      const gone = (site.notices || []).find((n) => n.id === b.dataset.delNotice);
       await saveSite({ notices: (site.notices || []).filter((n) => n.id !== b.dataset.delNotice) });
+      for (const a of gone?.attachments || []) await deleteNoticeFile(fb, a);
       renderNoticeAdmin();
     } catch (err) { alert(errorText(err)); }
   });

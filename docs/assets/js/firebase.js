@@ -30,7 +30,7 @@ if (TEST_MODE && typeof document !== 'undefined') {
 
 const SDK = 'https://www.gstatic.com/firebasejs/10.12.2';
 /** Shown at the foot of the accounts page and stored with each sign-in attempt. */
-export const SITE_VERSION = '1.0.8';
+export const SITE_VERSION = '1.0.9';
 let ready;
 
 /* ---------- Android app ----------

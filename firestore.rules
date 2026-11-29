@@ -539,6 +539,17 @@ service cloud.firestore {
 
     // Society documents (audit reports, AGM minutes …), stored in parts. Approved members and the
     // accounts team can read; only the committee adds or removes them.
+    // 1.0.9: files attached to public notices: anyone may read them (like the notice); the committee or staff with
+    // the Website permission add and remove them.
+    match /noticeFiles/{fileId} {
+      allow read: if true;
+      allow write: if isCommittee() || perm('website');
+      match /parts/{partId} {
+        allow read: if true;
+        allow write: if isCommittee() || perm('website');
+      }
+    }
+
     match /archiveDocs/{docId} {
       allow read: if perm('view') || seesAccounts();
       allow write: if isCommittee();

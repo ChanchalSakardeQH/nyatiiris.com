@@ -3,6 +3,14 @@
 The software version is shown at the foot of the accounts page (`SITE_VERSION` in `docs/assets/js/firebase.js`).
 Update this file and `DOCUMENTATION.md` with every change.
 
+## [1.0.9] – 2026-11-29
+
+- **Notice attachments.** Website → Notices: up to 3 files (PDF, JPEG or PNG, each under 5 MB) can be attached when
+  publishing. They are saved in the database in parts (`noticeFiles/{id}`), and anyone reading the notice can open them
+  (📎 buttons under the notice) without signing in. Removing a notice removes its attachments.
+- The notice's date can be any day, including earlier than today (the date written on the notice); the form says so.
+- **Rules changed: publish `firestore.rules`** (new `noticeFiles` collection). No Drive script change.
+
 ## [1.0.8] – 2026-11-29
 
 - **Library file** (`"format": "nyati-iris-library"`): library entries with each document inside the file. Settings →
