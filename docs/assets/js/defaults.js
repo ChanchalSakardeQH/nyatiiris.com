@@ -19,6 +19,7 @@ export const SOCIETY_INFO = {
   buildings: 'Bellis, Salvia and Yucca'
 };
 
+
 export const DEFAULT_SITE = {
   society: {
     name: SOCIETY_INFO.nameCaps,

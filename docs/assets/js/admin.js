@@ -5,7 +5,7 @@ import { enableTableSort } from './tablesort.js';
 import { setAuditActor, auditIn, auditNow, diffFields, ACTIONS, GROUPS, actionLabel, actionGroup, loadAudit, loadUnitAudit, undoneMap, fixFor, balanceMismatches, auditCsv as trailCsv, ms as auMs } from './audit.js';
 import { initExpenses, loadExpenses, openExpenseById } from './expenses.js';
 import { initOfflineUi, requireOnline } from './offline.js';
-import { PERMS, PERM_LABEL, COMMITTEE_ONLY, permsFor, isCommitteeRecord, can, DEFAULT_AGREEMENT, setRolePolicies, rolePolicy, roleNames, DEFAULT_ROLE_POLICIES, accessEnds, accessEnded } from './staff.js';
+import { PERMS, PERM_LABEL, COMMITTEE_ONLY, permsFor, isCommitteeRecord, isWebAdmin, isElectedCommittee, can, DEFAULT_AGREEMENT, setRolePolicies, rolePolicy, roleNames, DEFAULT_ROLE_POLICIES, accessEnds, accessEnded } from './staff.js';
 import {
   loadBilling, loadSite, loadUnits, generateMonth, recordPayment, cancelPayment, addAdjustment, reverseBilledCharge,
   updateUnitDetails, importOpening, rebuildPublicDues, LEDGER_PREFIX,
@@ -58,7 +58,7 @@ let undertaking = null, agreementMode = 'staff';   // 3.19: current committee un
 // 3.18: the Chairman, Secretary, Treasurer (committee) or the Accountant (staff) decide members' applications to view the
 // Society's accounts, and give or withdraw the permissions to see other units' amounts and the Society's accounts.
 const APPROVER_ROLES = ['Chairman', 'Secretary', 'Treasurer'];
-const isApprover = () => Boolean(me) && me.active !== false && (isCommitteeRecord(me) ? APPROVER_ROLES.includes(me.role) : me.role === 'Accountant');
+const isApprover = () => Boolean(me) && me.active !== false && (isElectedCommittee(me) ? APPROVER_ROLES.includes(me.role) : !isWebAdmin(me) && me.role === 'Accountant');
 const canDo = (p) => (!p ? true : p === 'committee' ? isCommitteeRecord(me)
   : p === 'membersTab' ? can(me, 'members') || isApprover()
   : p === 'expenses' ? ['view', 'submitExpenses', 'approveExpenses', 'payExpenses'].some((k) => can(me, k))
@@ -200,7 +200,7 @@ async function startSession(user) {
     if (me.agreementVersion !== agreement.version) { showAgreement(); return; }
   }
   // 3.19: each committee member accepts the committee undertaking (current version) before working.
-  if (isCommitteeRecord(me)) {
+  if (isElectedCommittee(me)) {
     undertaking = await loadUndertaking();
     if (me.undertakingVersion !== undertaking.version && sessionStorage.getItem('undertakingLater') !== `${user.uid}:${undertaking.version}`) { showUndertaking(); return; }
   }
@@ -217,7 +217,7 @@ async function startSession(user) {
   }
   wireOnce();
   route();
-  if (isCommitteeRecord(me)) refreshCommitteeNotice().catch((err) => console.warn('committee notice', err));
+  if (isElectedCommittee(me)) refreshCommitteeNotice().catch((err) => console.warn('committee notice', err));
 }
 
 /* ---------------- staff agreement ---------------- */
@@ -2753,7 +2753,7 @@ async function refreshCommitteeNotice() {
   if (own.state === 'due' || own.state === 'overdue') lines.push(`Your bond in <strong>Form M-20</strong> (Rule 58A, MCS Rules 1961) ${own.state === 'due' ? `is due by <strong>${dmy(own.due)}</strong> (${own.left} day${own.left === 1 ? '' : 's'} left)` : `was due on <strong>${dmy(own.due)}</strong>`}: sign it on stamp paper and hand it to the Secretary.`);
   if (['Chairman', 'Secretary'].includes(me.role)) {
     const adm = await F.getDocs(F.collection(db, 'admins'));
-    const pend = adm.docs.map((d) => ({ uid: d.id, ...d.data() })).filter((x) => isCommitteeRecord(x) && x.active !== false && x.uid !== me.uid)
+    const pend = adm.docs.map((d) => ({ uid: d.id, ...d.data() })).filter((x) => isElectedCommittee(x) && x.uid !== me.uid)
       .map((x) => ({ x, st: m20Status(x) })).filter(({ st }) => st.state === 'due' || st.state === 'overdue' || st.state === 'unknown');
     if (pend.length) lines.push(`M-20 bonds not yet received: ${pend.map(({ x, st }) => `${esc(x.name || x.email)} (${esc(x.role || 'Committee member')}${st.due ? `, due ${dmy(st.due)}` : ', date of taking office not recorded'})`).join('; ')}. <a href="#staff">Record them</a>.`);
     const reg = await F.getDoc(F.doc(db, 'settings', 'committeeRegister')).catch(() => null);
@@ -2774,7 +2774,7 @@ async function renderCommittee() {
   mcRegister = reg?.exists() ? reg.data() : {};
   const users = usr.docs.map((d) => ({ id: d.id, ...d.data() })).filter((u) => !u.removed);
   const usersById = new Map(users.map((u) => [u.id, u]));
-  const committee = staffList.filter((x) => x.kind !== 'staff');   // including past members (inactive)
+  const committee = staffList.filter((x) => x.kind !== 'staff' && x.kind !== 'webadmin');   // including past members (inactive)
   const active = committee.filter((x) => x.active !== false).sort((a, b) => POST_ORDER(a.role) - POST_ORDER(b.role) || (a.name || '').localeCompare(b.name || ''));
   const past = committee.filter((x) => x.active === false);
   const accepted = und.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => (tsDate(b.acceptedAt) || 0) - (tsDate(a.acceptedAt) || 0));
@@ -2843,7 +2843,7 @@ async function siteCommitteeSet(fn) {
 }
 /** Single posts: offer to move the present holder to Committee member. Returns false if the committee member cancels. */
 function holderOf(post, exceptUid) {
-  return SINGLE_POSTS.includes(post) ? staffList.find((x) => isCommitteeRecord(x) && x.active !== false && x.role === post && x.uid !== exceptUid) : null;
+  return SINGLE_POSTS.includes(post) ? staffList.find((x) => isElectedCommittee(x) && x.role === post && x.uid !== exceptUid) : null;
 }
 async function openDriveCopy(payload) {
   const w = window.open('', '_blank');
@@ -4061,7 +4061,7 @@ async function loadStaff() {
       : x.agreementVersion === agreement.version ? `<span class="pill-ok">v${x.agreementVersion} accepted</span><br><span class="muted">${esc(tsText(x.agreementAcceptedAt))}</span>`
       : `<span class="warn">${x.agreementVersion ? `Accepted v${x.agreementVersion}; v${agreement.version} pending` : 'Not yet accepted'}</span>`;
     return `<tr><td><strong>${esc(x.name || x.email || x.uid)}</strong><br><span class="muted">${esc(x.email || '')}</span></td>
-      <td>${esc(committee ? `Committee${x.role ? ' – ' + x.role : ''}` : x.role)}</td>
+      <td>${esc(isWebAdmin(x) ? 'Website administrator (full access)' : committee ? `Committee${x.role ? ' – ' + x.role : ''}` : x.role)}</td>
       <td>${esc(accessSummary(x))}</td><td>${agr}</td><td>${esc(tsText(x.lastLoginAt))}</td>
       <td>${x.active === false ? '<span class="warn">Suspended</span>' : accessEnded(x) ? `<span class="warn">Ended ${esc(dateShort(accessEnds(x)))}</span>`
         : accessEnds(x) ? `Active until ${esc(dateShort(accessEnds(x)))}` : 'Active'}</td>

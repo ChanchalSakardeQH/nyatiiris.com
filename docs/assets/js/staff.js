@@ -70,6 +70,14 @@ export const permsFor = (role) => Object.fromEntries(PERMS.map(([k]) => [k, role
 
 /** A signed-in admins/{uid} record is a committee member unless it is marked kind: 'staff'. */
 export const isCommitteeRecord = (rec) => Boolean(rec) && rec.kind !== 'staff' && rec.active !== false;
+/**
+ * Website administrator (kind 'webadmin'): full access to the portal like the committee, to maintain the website,
+ * but not an elected committee member: no committee undertaking, no M-20 bond, not listed in the managing committee,
+ * and doesn't decide applications to view the accounts. Created once in the Firebase console (SETUP.md Part 7).
+ */
+export const isWebAdmin = (rec) => Boolean(rec) && rec.kind === 'webadmin' && rec.active !== false;
+/** An elected committee member (full access and the committee's duties). */
+export const isElectedCommittee = (rec) => isCommitteeRecord(rec) && rec.kind !== 'webadmin';
 
 /** Date access ends (auditors, officials), or null. */
 export const accessEnds = (rec) => (rec?.validUntil?.toDate ? rec.validUntil.toDate() : null);

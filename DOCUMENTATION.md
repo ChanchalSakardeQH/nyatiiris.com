@@ -3,7 +3,7 @@
 **Society:** Nyati IRIS Co-operative Housing Society Ltd., NIBM Road, Mohammadwadi, Pune 411060. Buildings: Bellis, Salvia and Yucca (114 flats).
 **Website:** https://nyatiiris.com
 **Accounts:** https://nyatiiris.com/admin.html
-**Software version:** see `CHANGELOG.md` (this document describes version 1.0.2).
+**Software version:** see `CHANGELOG.md` (this document describes version 1.0.3).
 
 This document explains what the system does, where the data lives, how every amount on a bill is calculated, who can see or change what, and how to answer common questions from members, auditors and the Registrar's office.
 
@@ -177,7 +177,7 @@ Unit IDs: `BELLIS-101` … `BELLIS-704`, `SALVIA-101` … `SALVIA-1104`, `YUCCA-
 
 ## 5. Security: who can read and change what
 
-Enforced by `firestore.rules` on Google's servers, not just by the web pages. Committee members have every permission. Staff have only the permissions given to them, and only after accepting the current agreement; a suspended account has none.
+Enforced by `firestore.rules` on Google's servers, not just by the web pages. Committee members have every permission. The **Website administrator** (`admins/{uid}` with `kind: 'webadmin'`) has the same full access, to maintain the portal, but isn't an elected member: no committee undertaking or M-20 bond, not in the managing committee list, and doesn't decide applications to view the accounts (Chairman, Secretary, Treasurer). Staff have only the permissions given to them, and only after accepting the current agreement; a suspended account has none.
 
 | Data | Read | Create / change |
 |---|---|---|

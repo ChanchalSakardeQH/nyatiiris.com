@@ -3,6 +3,14 @@
 The software version is shown at the foot of the accounts page (`SITE_VERSION` in `docs/assets/js/firebase.js`).
 Update this file and `DOCUMENTATION.md` with every change.
 
+## [1.0.3] – 2026-11-29
+
+- **Website administrator** (`admins/{uid}` with `kind: 'webadmin'`, role *Website administrator*): full access to the
+  portal to maintain it, like the committee, but not an elected member: no committee undertaking at sign-in, no M-20
+  bond reminders, not in the managing committee list or post holders, and not an approver of applications to view the
+  accounts. The database rules already treat it as committee (full access); no rules change to publish.
+- SETUP.md Part 7: Chanchal Sakarde (chanchaljsakarde@gmail.com) is set up as Website administrator.
+
 ## [1.0.2] – 2026-11-29
 
 - The Society's Gmail is **iris.nyati.society@gmail.com**: it owns the Firebase project `nyati-iris` (with chanchaljsakarde@gmail.com as

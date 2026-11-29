@@ -16,7 +16,7 @@ rules_version = '2';
 //   bills, payments                 bills and receipts: as above; never deleted
 //   liftExpenses, settings, counters
 //
-// Committee = an admins record without kind 'staff'. Staff act only within their perms and only after
+// Committee = an admins record without kind 'staff' (this includes the Website administrator, kind 'webadmin'). Staff act only within their perms and only after
 // accepting the current agreement version.
 service cloud.firestore {
   match /databases/{database}/documents {

@@ -227,15 +227,32 @@ chanchaljsakarde@gmail.com (click it to switch account if not).
 
 ---
 
-## Part 7. The first committee admin (5 minutes)
+## Part 7. The Website administrator (5 minutes)
 
-1. Open **https://nyatiiris.com/admin.html** → **Continue with Google** with your own Gmail. It says you have no
-   access yet. That's expected.
-2. Firebase console → **Authentication → Users** → copy your **User UID**.
+Chanchal Sakarde (chanchaljsakarde@gmail.com) maintains the portal as **Website administrator**: full access to every
+tab, like the committee, but not an elected committee member, so no committee undertaking, no M-20 bond, not listed in
+the managing committee, and doesn't decide members' applications to view the Society's accounts (Chairman, Secretary
+and Treasurer do that, as the bye-laws say).
+
+1. Open **https://nyatiiris.com/admin.html** → **Continue with Google** with **chanchaljsakarde@gmail.com**. It says
+   you have no access yet. That's expected.
+2. Firebase console → **Authentication → Users** → copy the **User UID** of chanchaljsakarde@gmail.com.
 3. **Firestore Database → Data → + Start collection** → Collection ID `admins` → *Next* → Document ID: paste the UID →
-   field `role`, type *string*, value `Chairman`, `Secretary` or `Treasurer` → *Save*.
-4. Reload admin.html: the accounts page opens. Every other committee member and staff member is then added from the
-   website (**Staff** and **Committee** tabs); you never need the console for that again.
+   add these fields (all type *string*) → *Save*:
+
+   | Field | Value |
+   |---|---|
+   | `kind` | `webadmin` |
+   | `role` | `Website administrator` |
+   | `name` | `Chanchal Sakarde` |
+   | `email` | `chanchaljsakarde@gmail.com` |
+
+4. Reload admin.html: the accounts page opens with every tab.
+5. The elected committee is then added from the website (**Committee** tab: Chairman, Secretary, Treasurer …), and
+   staff from the **Staff** tab; you never need the console for that again. A committee member's own admin record is
+   made the same way as above if needed, with `role` = `Chairman` / `Secretary` / `Treasurer` and **no** `kind` field.
+6. To end the administrator's access later: Firestore → `admins` → that document → set field `active` (boolean) to
+   `false`, or delete the document.
 
 ---
 
