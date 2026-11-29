@@ -3,6 +3,19 @@
 The software version is shown at the foot of the accounts page (`SITE_VERSION` in `docs/assets/js/firebase.js`).
 Update this file and `DOCUMENTATION.md` with every change.
 
+## [1.0.4] – 2026-11-29
+
+- **Member emails held until launch.** Drive script: unless the Script property `MEMBER_EMAILS` is `on`, every email
+  meant for a member or staff member (agreement copies, decisions, invitations, reminders, letters) is sent only to the
+  Society's account (or `HOLD_COPY_TO`), with its attachments, subject *[Not sent to member] …* and a note naming who it
+  would have gone to. Emails to the Society itself (backup alerts, applications) are unchanged.
+- The agreement copy is still saved in the flat's *Agreements* folder; the Members tab shows *Emailed to
+  iris.nyati.society@gmail.com (Member emails are off …)*, and the member is told a copy is kept in the Society's
+  records for their unit (not that it was emailed to them).
+- *Your member portal agreement* email: the sign-off is *Managing Committee, Nyati IRIS Co-operative Housing Society
+  Ltd.* (the Society's email address line removed).
+- **Update the Drive script** (paste the new `Code.gs`, Deploy → Manage deployments → New version). No rules change.
+
 ## [1.0.3] – 2026-11-29
 
 - **Website administrator** (`admins/{uid}` with `kind: 'webadmin'`, role *Website administrator*): full access to the

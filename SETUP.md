@@ -267,6 +267,10 @@ Signed in as **iris.nyati.society@gmail.com** (use an InPrivate window, Ctrl + S
    show and replace `appsscript.json`.
 3. **Project Settings → Script properties:** `FIREBASE_API_KEY` and `FIREBASE_PROJECT_ID` (from `firebase-config.js`).
    Optional: `ROOT_FOLDER` (default *Nyati IRIS Society Records*), `SITE_ADDRESS` (default `https://nyatiiris.com/`).
+   **Don't add `MEMBER_EMAILS` yet:** while it isn't `on`, no email reaches members or staff. Each one (for example
+   *Your member portal agreement*, with the PDF attached) goes only to iris.nyati.society@gmail.com, marked
+   *[Not sent to member]*. When the portal opens to everyone, add `MEMBER_EMAILS` = `on`; then, if wanted, use
+   **Members → Email copy again** to send members their earlier agreement copies.
 4. Run **setup** → allow permissions (*Advanced → Go to Nyati IRIS records → Select all → Allow*).
 5. Run **setupBackups**: starts the daily full backup and makes the first one.
 6. **Deploy → New deployment → Web app** (Execute as **Me**, Who has access **Anyone**) → copy the `/exec` address.

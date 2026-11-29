@@ -485,7 +485,7 @@ async function acceptAgreement(e) {
       const sent = await archiveAgreement(id);
       showPanel('account');
       await loadAccount();
-      setMsg($('#md-msg'), sent?.emailed ? `Thank you. Your copy of the agreement has been emailed to ${user.email}.` : 'Thank you. Your acceptance is recorded; your copy will be emailed to you shortly.', true);
+      setMsg($('#md-msg'), sent?.held ? 'Thank you. Your acceptance is recorded, and a copy is kept in the Society’s records for your unit (My unit’s documents).' : sent?.emailed ? `Thank you. Your copy of the agreement has been emailed to ${user.email}.` : 'Thank you. Your acceptance is recorded; your copy will be emailed to you shortly.', true);
       if (navigator.onLine) { markSaved(); if (seesAccounts()) saveForOffline(fb).catch(() => {}); }
     } catch (err) { setMsg(f, errorText(err)); }
   });

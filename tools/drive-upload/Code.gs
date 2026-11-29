@@ -89,6 +89,11 @@ function config_() {
     root: p.getProperty('ROOT_FOLDER') || 'Nyati IRIS Society Records', site: p.getProperty('SITE_ADDRESS') || 'https://nyatiiris.com/' };
   // 3.21: a test copy of the script (Script property TEST = yes, or a root folder named TEST…) marks its emails.
   c.test = String(p.getProperty('TEST') || '').toLowerCase() === 'yes' || /^test/i.test(c.root);
+  // Nyati IRIS 1.0.4: emails to members and staff are held until the portal is opened to everyone. Until the Script
+  // property MEMBER_EMAILS is 'on', every such email goes only to the Society's account (or HOLD_COPY_TO), marked
+  // "[Not sent to member]", with the attachment, and saying who it would have gone to.
+  c.memberEmails = String(p.getProperty('MEMBER_EMAILS') || '').toLowerCase() === 'on';
+  c.holdTo = String(p.getProperty('HOLD_COPY_TO') || '').trim();
   if (!c.apiKey || !c.project) throw new Error('The storage script is not set up: add FIREBASE_API_KEY and FIREBASE_PROJECT_ID in its Script properties.');
   return c;
 }
@@ -700,18 +705,21 @@ function archiveAgreement_(cfg, idToken, id, a, again) {
   var society = Session.getEffectiveUser().getEmail(), emailed = false, note = '';
   try {
     if (MailApp.getRemainingDailyQuota() < 1) throw new Error('Daily email limit reached; send it again tomorrow.');
-    sendMail_(cfg, {
+    var sent = sendMail_(cfg, {
       to: a.email, cc: society, name: 'Nyati IRIS CHS', replyTo: society,
       subject: 'Your member portal agreement – ' + a.unitLabel + ' – Nyati IRIS CHS',
       htmlBody: '<p>Dear ' + esc_(a.signedName) + ',</p><p>Thank you for accepting the Member Portal Use Agreement (version ' + a.version + ') for unit ' + esc_(a.unitLabel) +
         ' on ' + esc_(a.acceptedText || '') + '. A copy is attached for your records and is kept in the Society’s records for your unit.</p>' +
         '<p>Please visit <a href="https://www.nyatiiris.com">www.nyatiiris.com</a> regularly for your bills, receipts and the Society’s notices, and upload your unit’s documents under <em>My unit’s documents</em>.</p>' +
-        '<p>Managing Committee<br>Nyati IRIS Co-operative Housing Society Ltd.<br>' + esc_(society) + '</p>',
+        '<p>Managing Committee<br>Nyati IRIS Co-operative Housing Society Ltd.</p>',
       attachments: [file.getBlob()]
     });
     emailed = true;
   } catch (e) { note = String((e && e.message) || e); }
-  var out = { pdf: { id: file.getId(), name: file.getName(), mime: 'application/pdf', size: file.getSize() }, emailed: emailed, emailedTo: a.email, cc: society, note: note };
+  var heldCopy = Boolean(emailed && sent && sent.held);
+  if (heldCopy) note = 'Member emails are off for now: sent to the Society only, not to the member.';
+  var out = { pdf: { id: file.getId(), name: file.getName(), mime: 'application/pdf', size: file.getSize() }, emailed: emailed,
+    emailedTo: heldCopy ? sent.sentTo : a.email, cc: heldCopy ? '' : society, held: heldCopy, note: note };
   if (emailed) props.setProperty(key, JSON.stringify(out));
   return out;
 }
@@ -858,8 +866,24 @@ function sendMail_(cfg, o) {
     if (o.htmlBody) o.htmlBody = '<p style="background:#b3261e;color:#fff;padding:6px 10px;font-weight:bold">' + note + '</p>' + o.htmlBody;
     if (o.body) o.body = note + '\n\n' + o.body;
   }
+  var society = Session.getEffectiveUser().getEmail();
+  var holdTo = (cfg && cfg.holdTo) || society;
+  var ours = function (x) { x = String(x || '').trim().toLowerCase(); return !x || x === society.toLowerCase() || x === holdTo.toLowerCase(); };
+  var outside = String(o.to || '').split(',').concat(String(o.cc || '').split(',')).some(function (x) { return !ours(x); });
+  if (cfg && !cfg.memberEmails && outside) {
+    var meant = 'To: ' + o.to + (o.cc ? ' · Cc: ' + o.cc : '');
+    var held = 'Member emails are switched off for now, so this email was NOT sent to the member. It would have gone to ' + meant + '.';
+    o.subject = '[Not sent to member] ' + o.subject;
+    if (o.htmlBody) o.htmlBody = '<p style="background:#fff4e5;border:1px solid #f0b429;color:#5c3b00;padding:6px 10px">' + esc_(held) + '</p>' + o.htmlBody;
+    if (o.body) o.body = held + '\n\n' + o.body;
+    o.to = holdTo;
+    delete o.cc;
+    MailApp.sendEmail(o);
+    return { held: true, sentTo: holdTo };
+  }
   if (!o.cc) delete o.cc;
-  return MailApp.sendEmail(o);
+  MailApp.sendEmail(o);
+  return { held: false, sentTo: o.to };
 }
 
 function esc_(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }

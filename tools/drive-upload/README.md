@@ -67,6 +67,8 @@ Do all of this signed in as **iris.nyati.society@gmail.com** (use an InPrivate /
      | `FIREBASE_PROJECT_ID` | the `projectId` from the same file |
      | `ROOT_FOLDER` | *(optional)* folder name, default `Nyati IRIS Society Records` |
      | `SITE_ADDRESS` | *(optional)* default `https://nyatiiris.com/` |
+     | `MEMBER_EMAILS` | leave **unset** for now. Until it is `on`, no email goes to members or staff: each one (with its attachment, e.g. the accepted agreement PDF) is sent only to the Society's account, marked *[Not sent to member]* and naming who it was meant for. Set it to `on` when the portal opens to everyone. |
+     | `HOLD_COPY_TO` | *(optional)* where those held emails go instead of the Society's account itself |
 
 5. In the editor choose the function **setup** and press **Run**. Google asks for permission:
    *Review permissions* → choose the Society's Gmail → *Advanced* → *Go to Nyati IRIS records (unsafe)* → tick

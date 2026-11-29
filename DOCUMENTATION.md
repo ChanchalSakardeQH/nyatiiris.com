@@ -3,7 +3,7 @@
 **Society:** Nyati IRIS Co-operative Housing Society Ltd., NIBM Road, Mohammadwadi, Pune 411060. Buildings: Bellis, Salvia and Yucca (114 flats).
 **Website:** https://nyatiiris.com
 **Accounts:** https://nyatiiris.com/admin.html
-**Software version:** see `CHANGELOG.md` (this document describes version 1.0.3).
+**Software version:** see `CHANGELOG.md` (this document describes version 1.0.4).
 
 This document explains what the system does, where the data lives, how every amount on a bill is calculated, who can see or change what, and how to answer common questions from members, auditors and the Registrar's office.
 

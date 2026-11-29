@@ -4759,7 +4759,7 @@ function renderMemberDocsPane() {
   $('#uf-agreements').innerHTML = ufCache.agreements.map((a) => `<tr><td>${esc(a.signedName)}<span class="sub">${esc(a.email)}${a.relation ? `, ${esc(relationLabel(a.relation))}` : ''}</span></td>
       <td>${esc(a.version)}</td><td>${whenShort(a.acceptedAt)}</td>
       <td>${a.pdf ? `<button class="doc-chip" type="button" data-doc="agreements" data-rid="${esc(a.id)}" data-fid="${esc(a.pdf.id)}">📎 PDF</button>` : '<span class="muted">Not saved yet</span>'}
-        <span class="sub">${a.emailed ? `Emailed to ${esc(a.emailedTo)}` : a.emailNote ? `Not emailed: ${esc(a.emailNote)}` : ''}${a.resentAt ? `; sent again ${whenShort(a.resentAt)}` : ''}</span></td>
+        <span class="sub">${a.emailed ? `Emailed to ${esc(a.emailedTo)}${a.emailNote ? ` (${esc(a.emailNote)})` : ''}` : a.emailNote ? `Not emailed: ${esc(a.emailNote)}` : ''}${a.resentAt ? `; sent again ${whenShort(a.resentAt)}` : ''}</span></td>
       <td>${canDo('members') ? `<button class="btn btn-small" type="button" data-resend="${esc(a.id)}">Send copy again</button>` : ''}</td></tr>`).join('')
     || '<tr><td colspan="5" class="empty">No one from this unit has accepted the portal agreement yet.</td></tr>';
 }
@@ -4815,7 +4815,7 @@ async function resendAgreement(id, btn, msg = $('#uf-mdocs-msg'), after = async 
       const { F, db } = fb;
       await F.updateDoc(F.doc(db, 'memberAgreements', id), { pdf: r.pdf, emailed: Boolean(r.emailed), emailedTo: r.emailedTo || '', cc: r.cc || '', emailNote: r.note || '', resentAt: F.serverTimestamp(), resentBy: uid });
       msg.className = 'form-msg ok';
-      msg.textContent = r.emailed ? `Copy emailed to ${r.emailedTo}, with a copy to ${r.cc}.` : `Saved in the unit’s Agreements folder, but not emailed: ${r.note}`;
+      msg.textContent = r.held ? `Member emails are off: the copy was sent to ${r.emailedTo} only.` : r.emailed ? `Copy emailed to ${r.emailedTo}, with a copy to ${r.cc}.` : `Saved in the unit’s Agreements folder, but not emailed: ${r.note}`;
       if (!r.emailed) msg.className = 'form-msg';
       await after();
     } catch (err) { msg.className = 'form-msg'; msg.textContent = errorText(err); }
