@@ -3,6 +3,21 @@
 The software version is shown at the foot of the accounts page (`SITE_VERSION` in `docs/assets/js/firebase.js`).
 Update this file and `DOCUMENTATION.md` with every change.
 
+## [1.1.0] – 2026-11-29
+
+- **Colour themes.** Accounts → Website → *Look of the website*: Iris (purple, the new default for Nyati IRIS),
+  Classic blue (the look shared with the other society's site), Teal, Green, Maroon, Saffron. Changes buttons, links,
+  the page background tint and a new coloured bar across the top of every page, on the website, the member pages and
+  the accounts page; each has a dark-mode version. Picking one previews it at once; *Save* applies it for everyone.
+  The choice is remembered in each browser, so pages open in the right colours straight away.
+- **Message banner.** Same card: a message on every page, e.g. *This website is under development…*: at the top
+  (above the header) or as a bar at the bottom of the screen; Information (theme colour), Important (amber) or Urgent
+  (red, can't be closed); optional link (e.g. `#notices`) and last day to show it; optionally on the accounts page
+  too. Visitors can close an Information or Important message for the rest of their visit.
+- `defaults.js`: `DEFAULT_SITE.theme` and `DEFAULT_SITE.banner`. New files `assets/css/theme.css`,
+  `assets/js/sitelook.js`. No rules or Drive script change (stored in `public/site`, which the Website permission
+  already writes).
+
 ## [1.0.9] – 2026-11-29
 
 - **Notice attachments.** Website → Notices: up to 3 files (PDF, JPEG or PNG, each under 5 MB) can be attached when

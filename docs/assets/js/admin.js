@@ -37,6 +37,7 @@ import { TRANSFER_TYPES, DEFAULT_CHECKLISTS, caseProgress, openLetter, LETTERS, 
 import { FORMS, CHECKLIST_FORMS, formKeyOf, formLine, guideOf } from './forms.js';
 import { PAUSE_DEFAULT } from './sitepause.js';
 import { interestClauses, DEFAULT_PREVIOUS } from './notices.js';
+import { THEMES, DEFAULT_THEME, applyTheme, applySiteLook } from './sitelook.js';
 import { uploadNoticeFile, deleteNoticeFile, checkNoticeFile, NOTICE_FILES_MAX } from './noticefiles.js';
 import { collectSettings, checkSettingsFile, compareSettings, restoreSettings, settingsFileName } from './settingsbackup.js';
 import { LIB_CATEGORIES, LIB_LANGS, LIB_TYPES, LIB_MAX_BYTES, pdfWords, wordList, saveIndex, setIndexPublic, loadIndex, forgetIndex, searchLibrary, fmtSize, extOf } from './library.js';
@@ -102,6 +103,7 @@ async function refreshCore() {
     canDo('view') ? loadBilling(fb) : Promise.resolve(structuredClone(DEFAULT_BILLING)),
     loadSite(fb)
   ]);
+  applySiteLook(site, 'accounts');   // 1.1.0
 }
 
 function applyAccess() {
@@ -3444,6 +3446,7 @@ function wireSitePause() {
 async function loadWebsite() {
   loadPauseState().catch((err) => console.warn('site status', err));
   renderNoticeAdmin();
+  fillLookForm();
   committeeDraft = structuredClone(site.committee?.length ? site.committee : [{ role: 'Chairman' }, { role: 'Secretary' }, { role: 'Treasurer' }]);
   renderCommitteeRows();
   const cf = $('#contact-form');
@@ -3537,7 +3540,38 @@ function renderCommitteeRows() {
   $('#committee-units').innerHTML = units.map((u) => `<option value="${esc(u.unit)}">${esc(u.name || '')}</option>`).join('');
 }
 
+/* 1.1.0: colour theme and message banner */
+function fillLookForm() {
+  const lf = $('#look-form');
+  if (!lf) return;
+  const cur = THEMES[site?.theme] ? site.theme : DEFAULT_THEME;
+  $('#theme-picks').innerHTML = Object.entries(THEMES).map(([k, t]) => `<label><input type="radio" name="theme" value="${k}" ${k === cur ? 'checked' : ''}><span class="sw" style="background:${t.colour}"></span>${esc(t.label)}</label>`).join('');
+  const b = { on: false, text: '', tone: 'warn', place: 'top', link: '', linkText: '', until: '', onAccounts: false, ...(site?.banner || {}) };
+  lf.on.checked = Boolean(b.on); lf.text.value = b.text || ''; lf.tone.value = b.tone || 'warn'; lf.place.value = b.place || 'top';
+  lf.until.value = b.until || ''; lf.link.value = b.link || ''; lf.linkText.value = b.linkText || ''; lf.onAccounts.checked = Boolean(b.onAccounts);
+}
+function wireLook() {
+  const lf = $('#look-form');
+  lf.addEventListener('change', (e) => { if (e.target.name === 'theme') applyTheme(e.target.value); });   // preview
+  lf.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const theme = lf.querySelector('input[name=theme]:checked')?.value || DEFAULT_THEME;
+    const banner = { on: lf.on.checked, text: lf.text.value.trim(), tone: lf.tone.value, place: lf.place.value, until: lf.until.value,
+      link: lf.link.value.trim(), linkText: lf.linkText.value.trim(), onAccounts: lf.onAccounts.checked };
+    if (banner.on && !banner.text) return setMsg(lf, 'Type the message, or untick “Show a message”.');
+    if (banner.link && !/^https?:\/\/|^#|^[\w-]+\.html/.test(banner.link)) return setMsg(lf, 'The link must start with https:// or # (e.g. #notices).');
+    await busy($('button[type=submit]', lf), async () => {
+      try {
+        await saveSite({ theme, banner });
+        applySiteLook(site, 'accounts');
+        setMsg(lf, `Saved. The website now uses the ${THEMES[theme].label} theme${banner.on ? ' and shows the message' : ''}.`, true);
+      } catch (err) { setMsg(lf, esc(errorText(err))); }
+    });
+  });
+}
+
 function wireWebsite() {
+  wireLook();
   wireInterestPeriods();
   $('#committee-add').addEventListener('click', () => {
     committeeDraft = readCommitteeRows();

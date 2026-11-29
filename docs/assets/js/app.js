@@ -6,6 +6,7 @@ initOfflineUi();
 import { maskAmount } from './billing-core.js';
 import { DEFAULT_SITE } from './defaults.js';
 import { noticeFileBlob, attSize } from './noticefiles.js';
+import { applySiteLook } from './sitelook.js';
 
 const TABS = ['home', 'about', 'dues', 'notices', 'committee', 'library', 'contact', 'member'];
 const $ = (s, el = document) => el.querySelector(s);
@@ -354,6 +355,7 @@ function initNoticeCalendar(list) {
 }
 loadSiteContent().then((site) => {
   checkSitePause(site.society);   // 3.28: the website paused by the committee
+  applySiteLook(site, 'public');   // 1.1.0: theme and message banner
   const list = [...(site.notices || [])].sort((a, b) => b.date.localeCompare(a.date));
   $('#notice-list').innerHTML = list.map((n) => `
     <article class="notice" id="notice-${esc(n.id)}" tabindex="-1">

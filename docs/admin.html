@@ -11,6 +11,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/style.css">
   <link rel="stylesheet" href="assets/css/admin.css">
+  <link rel="stylesheet" href="assets/css/theme.css">
+  <script>try { document.documentElement.dataset.theme = localStorage.getItem('siteTheme') || 'iris'; } catch (e) { document.documentElement.dataset.theme = 'iris'; }</script>
 </head>
 <body class="admin">
   <div id="offline-banner" hidden>The website is PAUSED: visitors and members see the maintenance page. <a href="#website">Resume it</a></div>
@@ -1122,6 +1124,30 @@
         </form>
       </div>
 
+      <h2>Look of the website</h2>
+      <form id="look-form" class="form" novalidate>
+        <fieldset class="charges"><legend>Colour theme</legend>
+          <div class="theme-picks" id="theme-picks"></div>
+          <p class="small-note">Changes the colour of buttons, links and the bar at the top of every page, for the website, the member pages and this accounts page. Dark mode follows each person’s phone or computer.</p>
+        </fieldset>
+        <fieldset class="charges"><legend>Message banner</legend>
+          <label class="check"><input type="checkbox" name="on"> Show a message on every page of the website</label>
+          <label>Message<input type="text" name="text" maxlength="240" placeholder="e.g. This website is under development. Figures may change until it is formally launched."></label>
+          <div class="form-grid">
+            <label>Kind<select name="tone"><option value="info">Information (theme colour)</option><option value="warn">Important (amber)</option><option value="urgent">Urgent (red, can’t be hidden)</option></select></label>
+            <label>Where<select name="place"><option value="top">Top of the page (header)</option><option value="bottom">Bottom of the screen (footer bar)</option></select></label>
+            <label>Show until <span class="muted">(optional, last day)</span><input type="date" name="until"></label>
+          </div>
+          <div class="form-grid">
+            <label>Link <span class="muted">(optional)</span><input type="text" name="link" placeholder="#notices or https://…"></label>
+            <label>Link text<input type="text" name="linkText" maxlength="40" placeholder="Read more"></label>
+          </div>
+          <label class="check"><input type="checkbox" name="onAccounts"> Also show it on this accounts page</label>
+        </fieldset>
+        <p class="form-msg" role="alert"></p>
+        <div class="form-actions"><button class="btn btn-primary" type="submit">Save look and banner</button></div>
+      </form>
+
       <h2>Notices</h2>
       <form id="notice-form" class="form" novalidate>
         <label>Date<input type="date" name="date" required></label>
@@ -1794,7 +1820,7 @@
         <div class="form-actions"><button class="btn btn-primary" type="submit">Save details</button></div>
       </form>
     </section>
-    <p class="muted mt" id="version-note">Software version 1.0.9</p>
+    <p class="muted mt" id="version-note">Software version 1.1.0</p>
   </main>
 
   <script src="assets/js/startcheck.js"></script>

@@ -3,7 +3,7 @@
 **Society:** Nyati IRIS Co-operative Housing Society Ltd., S.No.3/3, Mohommadwadi, Hadapsar, Pune – 411060. Buildings: Bellis, Salvia and Yucca (114 flats).
 **Website:** https://nyatiiris.com
 **Accounts:** https://nyatiiris.com/admin.html
-**Software version:** see `CHANGELOG.md` (this document describes version 1.0.9).
+**Software version:** see `CHANGELOG.md` (this document describes version 1.1.0).
 
 This document explains what the system does, where the data lives, how every amount on a bill is calculated, who can see or change what, and how to answer common questions from members, auditors and the Registrar's office.
 
@@ -961,4 +961,13 @@ A file in the format `nyati-iris-library` holds the library entries **and the do
 *Restore from a file…* → choose it → tick the documents → *Restore the ticked items*. No folder is needed. The first one,
 *Nyati IRIS library 2026-11-29.json*, has 34 documents: the Model Bye-laws, the MCS Rules 1961, the Election to
 Committee Rules 2014 and Appendices 1–29.
+
+## Look of the website: theme and message banner
+
+Accounts → **Website → Look of the website** (committee, Website administrator, or staff with the Website permission):
+
+- **Colour theme:** Iris (default), Classic blue, Teal, Green, Maroon, Saffron. Clicking one previews it on the
+  accounts page; **Save look and banner** applies it everywhere. Stored as `public/site.theme`.
+- **Message banner:** tick *Show a message*, type it (up to 240 characters), choose Information / Important / Urgent,
+  top or bottom, an optional link and last day. Untick to remove it. Stored as `public/site.banner`.
 

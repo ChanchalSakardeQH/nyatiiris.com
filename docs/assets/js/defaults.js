@@ -36,7 +36,9 @@ export const DEFAULT_SITE = {
   contact: { hours: '' },
   chargesBasis: 'Charges as per Bye-laws 65 to 71 of the Society and the rates approved by the General Body.',
   chargesBasisMmc: 'Charges calculated as per Bye-laws 65 to 71 and Rule 106C-12 of the MCS Rules, 1961 (as amended 2026), at rates approved by the General Body.',
-  notices: []
+  notices: [],
+  theme: 'iris',                // 1.1.0: Accounts → Website → Look of the website
+  banner: { on: false, text: '', tone: 'warn', place: 'top', link: '', linkText: '', until: '', onAccounts: false }
 };
 
 /**

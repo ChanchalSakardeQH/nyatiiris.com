@@ -33,6 +33,7 @@ step anyway, so that a fresh start (or the test copy) begins with the right valu
 | Firestore → `admins/{uid}` | Website administrator record (`kind: webadmin`) | SETUP.md Part 7 |
 | Apps Script *Nyati IRIS records* (iris.nyati.society@gmail.com) → Script properties | `FIREBASE_API_KEY`, `FIREBASE_PROJECT_ID`, optional `ROOT_FOLDER`, `SITE_ADDRESS`, `MEMBER_EMAILS` (unset = member emails held), `HOLD_COPY_TO` | `tools/drive-upload/README.md` |
 | Website → Accounts → Expenses → Set-up | The Drive script's web app address | after the script is deployed |
+| Website → Accounts → Website → Look of the website | Colour theme (Iris by default) and the message banner | committee / Website administrator |
 | Website → Accounts → Settings | Society and bank details, charge categories, interest, full backup schedule, member agreement text | committee / Website administrator |
 
 ## Never in the repository
