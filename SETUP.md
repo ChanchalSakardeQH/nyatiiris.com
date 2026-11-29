@@ -7,8 +7,8 @@ page, records in the Society's Google Drive and automatic monthly bills.
 |---|---|---|
 | Domain `nyatiiris.com` and its DNS | **GoDaddy** (default GoDaddy nameservers) | the GoDaddy account that holds the domain |
 | Website files and hosting | **GitHub Pages**, repository `ChanchalSakardeQH/nyatiiris.com`, folder `docs/` | GitHub `chanchalsakardeqh` |
-| Database and sign-ins | **Firebase** (free Spark plan) | the Society's Gmail, with your Gmail as second owner |
-| Documents, bill photos, backups | **Google Drive** of the Society's Gmail, through a Google Apps Script | the Society's Gmail |
+| Database and sign-ins | **Firebase** (free Spark plan), project `nyati-iris` | **iris.nyati.society@gmail.com** (Owner), with chanchaljsakarde@gmail.com as second Owner |
+| Documents, bill photos, agreements, backups | **Google Drive** of **iris.nyati.society@gmail.com**, through a Google Apps Script | **iris.nyati.society@gmail.com** |
 | Monthly bills | **GitHub Actions** | GitHub |
 
 Allow about 2 hours, plus waiting time for DNS and the HTTPS certificate. Do the parts in order.
@@ -23,7 +23,7 @@ Open `docs/assets/js/defaults.js` in a text editor (Notepad++ or VS Code) and fi
 |---|---|
 | Registration line, e.g. `Regd. No. PNA/…/HSG/(TC)/…/…` | `SOCIETY_INFO.regd` |
 | Address with the correct PIN | `SOCIETY_INFO.address` |
-| The Society's Gmail | `DEFAULT_SITE.society.email` |
+| The Society's Gmail | `DEFAULT_SITE.society.email` (already set: `iris.nyati.society@gmail.com`) |
 | Bank name, account no., IFSC | `DEFAULT_SITE.bank` |
 | Chairman, Secretary, Treasurer (name, phone) | `DEFAULT_SITE.committee` |
 | Date of the opening balances | `OPENING_DATE` (now `2026-11-30`, so the first bills are for December 2026) |
@@ -176,13 +176,19 @@ expected.
 
 ## Part 6. Firebase: database and sign-ins (20 minutes)
 
-Sign in at **https://console.firebase.google.com** with **the Society's Gmail**.
+The project is created with **chanchaljsakarde@gmail.com**; **iris.nyati.society@gmail.com** is then added as Owner (step 10) and
+becomes the Society's account for Firebase and the Drive. Sign in at **https://console.firebase.google.com** and check the avatar at the top right is
+chanchaljsakarde@gmail.com (click it to switch account if not).
 
-1. **Create a project** → name `nyatiiris` → Google Analytics **off** → *Create*. Stay on the free **Spark** plan.
-2. **Second owner:** ⚙ **Project settings → Users and permissions → Add member** → your own Gmail → role **Owner**.
-   Accept the invitation from your mailbox. The Society then never depends on one person.
+1. **Create a new Firebase project** → name `Nyati IRIS`. Under the name, the **project ID** is shown (pencil icon to
+   edit): make it `nyatiiris` if free, otherwise accept e.g. `nyatiiris-1a2b3`. It can never be changed. → accept the
+   terms → *Continue* → Gemini in Firebase: optional → **Google Analytics: off** → *Create project*. Stay on the free
+   **Spark** plan (never add billing).
+2. (Nothing to do in Project settings yet: the public-facing name and support email appear there only after Google
+   sign-in is turned on in step 3.)
 3. **Build → Authentication → Get started → Sign-in method:**
-   - **Google** → Enable → *Project support email*: the Society's Gmail → Save.
+   - **Google** → Enable → *Public-facing name for project*: `Nyati IRIS Co-op. Hsg. Soc.` (shown on Google's sign-in
+     screen) → *Support email for project*: chanchaljsakarde@gmail.com for now → Save.
    - **Email/Password** → Enable (optional, for staff without Google accounts).
 4. **Authentication → Settings → Authorized domains → Add domain**, one at a time:
    `nyatiiris.com`, `www.nyatiiris.com`, `chanchalsakardeqh.github.io`. (`localhost` and
@@ -209,6 +215,15 @@ Sign in at **https://console.firebase.google.com** with **the Society's Gmail**.
    Then `git add -A`, `git commit -m "Firebase config"`, `git push`. These values are not secret; the database rules
    protect the data.
 8. After 1–2 minutes, open https://nyatiiris.com → **Member login**: the *Continue with Google* button appears.
+9. **Leave the Spark plan alone:** never press *Upgrade*; nothing on this website needs billing.
+10. **Make iris.nyati.society@gmail.com the Society's Owner** (signed in as chanchaljsakarde@gmail.com):
+    - ⚙ **Project settings → Users and permissions → Add member** → `iris.nyati.society@gmail.com` → role **Owner** → *Add member*.
+    - Sign in to Gmail as `iris.nyati.society@gmail.com` → open Firebase's invitation email → **Accept**. (Or, signed in as that account,
+      open https://console.firebase.google.com: *Nyati IRIS* is listed with a pending invitation.)
+    - Signed in as `iris.nyati.society@gmail.com`: **Project settings → General → Public settings → Support email** → choose `iris.nyati.society@gmail.com`; and
+      **Authentication → Sign-in method → Google** (pencil) → *Project support email* → `iris.nyati.society@gmail.com` → Save.
+    - Both accounts stay Owners, so the Society never depends on one person. Never remove `iris.nyati.society@gmail.com`.
+    Part 8 (the Drive) must be done after this step, signed in as `iris.nyati.society@gmail.com`.
 
 ---
 
@@ -226,11 +241,11 @@ Sign in at **https://console.firebase.google.com** with **the Society's Gmail**.
 
 ## Part 8. The Society's Google Drive: records and backups (20 minutes)
 
-Signed in as **the Society's Gmail** (use an incognito window if you have several Google accounts), follow
-**`tools/drive-upload/README.md` → Install**. In short:
+Signed in as **iris.nyati.society@gmail.com** (use an InPrivate window, Ctrl + Shift + N, so no other Google account is mixed in), follow
+**`tools/drive-upload/README.md` → Install**. The script runs *as* this account, so every file it saves goes into
+**iris.nyati.society@gmail.com's Google Drive**, and every email to members and staff is sent from it. In short:
 
-1. Firebase → Project settings → **Users and permissions:** the Society's Gmail must be *Owner* or *Editor*. It is,
-   since it created the project.
+1. Firebase → Project settings → **Users and permissions:** `iris.nyati.society@gmail.com` must be *Owner* (Part 6 step 10). Without it the Drive script can't check sign-ins or make backups.
 2. **https://script.google.com → New project** → name *Nyati IRIS records* → paste `tools/drive-upload/Code.gs`;
    show and replace `appsscript.json`.
 3. **Project Settings → Script properties:** `FIREBASE_API_KEY` and `FIREBASE_PROJECT_ID` (from `firebase-config.js`).
@@ -241,8 +256,21 @@ Signed in as **the Society's Gmail** (use an incognito window if you have severa
 7. Website → Accounts → **Expenses → Set-up** → paste it → **Test and connect**.
 8. Accounts → **Settings → Full backups:** keep *every day at 2 am*, 30 daily copies.
 
-The folder **Nyati IRIS Society Records** now exists in the Society's Drive: Units / Bellis, Salvia, Yucca / each flat,
-Expenses, Reports, Correspondence, Library, Backups.
+The folder **Nyati IRIS Society Records** now exists in **iris.nyati.society@gmail.com's Drive**. Everything uploaded or accepted on the
+website is kept there, the same way as on the other society's site:
+
+| What | Where in iris.nyati.society@gmail.com's Drive |
+|---|---|
+| Member portal agreements accepted by members (PDF; also emailed to the member, copy to iris.nyati.society@gmail.com) | `Units/<building>/<flat>/Agreements` |
+| Members' uploads: sale deed / Index II, rent agreement, police verification, occupants, payment proofs | `Units/<building>/<flat>/…` |
+| Each flat's complete record (unit file backup) | `Units/<building>/<flat>/<flat> unit file backup.json` |
+| Staff agreements and committee undertakings, M-20 bonds, Registrar intimation (PDF, copy emailed to iris.nyati.society@gmail.com) | `Committee/…` |
+| Expense bill photos, monthly reports | `Expenses/FY …`, `Reports/FY …` |
+| Inward / outward letters | `Correspondence/FY …` |
+| Acts, Rules, GRs, bye-laws, forms | `Library/` |
+| Full backup of the whole database and sign-in list (daily) | `Backups/Full/` |
+
+Nothing in it is shared or public; people see a file only through the website, and only if their access allows.
 
 ---
 

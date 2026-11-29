@@ -67,7 +67,7 @@ To try it on your PC first: `cd docs` then `python -m http.server 8000` and open
 
 ## 2. Firebase (database and logins)
 
-Use the **Society's Gmail** for everything below, and add your own Gmail as a second owner (**Project settings → Users and permissions → Add member → Owner**), so the Society never depends on one person.
+Firebase project `nyati-iris`, owned by **iris.nyati.society@gmail.com** (the Society's Gmail) and chanchaljsakarde@gmail.com (**Project settings → Users and permissions → Add member → Owner**), so the Society never depends on one person. Step by step: SETUP.md Part 6.
 
 1. https://console.firebase.google.com → **Add project** → e.g. `nyatiiris` (Google Analytics off). The free Spark plan is enough.
 2. **Build → Authentication → Get started → Sign-in method:** enable **Google** (support email: the Society's), and **Email/Password** if wanted.
@@ -79,7 +79,7 @@ Use the **Society's Gmail** for everything below, and add your own Gmail as a se
 
 ## 3. The Society's Google Drive (documents, bill photos, backups)
 
-Firebase holds the live data; the Society's own Google Drive keeps the files and the backups. Set this up once, signed in as the Society's Gmail: follow **`tools/drive-upload/README.md`** (about 15 minutes). In short:
+Firebase holds the live data; **iris.nyati.society@gmail.com's Google Drive** keeps the files, the accepted agreements and the backups. Set this up once, signed in as iris.nyati.society@gmail.com: follow **`tools/drive-upload/README.md`** (about 15 minutes). In short:
 
 1. https://script.google.com → **New project** → name it *Nyati IRIS records* → paste `tools/drive-upload/Code.gs` and `appsscript.json`.
 2. **Project Settings → Script properties:** `FIREBASE_PROJECT_ID` and `FIREBASE_API_KEY` (from `firebase-config.js`), and optionally `ROOT_FOLDER` (default *Nyati IRIS Society Records*) and `SITE_ADDRESS` (`https://nyatiiris.com/`).

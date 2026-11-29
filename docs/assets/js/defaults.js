@@ -12,10 +12,10 @@ export const OPENING_DATE = '2026-11-30';
 /** Society details used where no setting exists yet (agreements, letters, notices, the Drive script's PDFs). */
 export const SOCIETY_INFO = {
   name: 'Nyati IRIS Co-operative Housing Society Ltd.',
-  nameCaps: 'NYATI IRIS CO-OP. HSG. SOC. LTD.',
+  nameCaps: 'NYATI IRIS CO-OPERATING HOUSING SOCIETY LIMITED',
   short: 'Nyati IRIS',
-  regd: '',                       // to be filled in, e.g. 'Regd. No. PNA/PNA(…)/HSG/(TC)/…/…'
-  address: 'NIBM Road, Mohammadwadi, Pune 411 060',
+  regd: 'PNA/PNA/4/HSG (TC)/12415/2012-13 dt.11th Sep 2012',  // to be filled in, e.g. 'Regd. No. PNA/PNA(…)/HSG/(TC)/…/…'
+  address: 'S.No.3/3, Mohommadwadi, Hadapsar, Pune – 411060. Phone Number: +91 8605396050',
   buildings: 'Bellis, Salvia and Yucca'
 };
 
@@ -24,7 +24,7 @@ export const DEFAULT_SITE = {
     name: SOCIETY_INFO.nameCaps,
     regd: SOCIETY_INFO.regd,
     address: SOCIETY_INFO.address,
-    email: '',                    // the Society's Gmail
+    email: 'iris.nyati.society@gmail.com', // the Society's Gmail: owns the Firebase project and the records Drive
     website: 'www.nyatiiris.com',
     contactNo: ''
   },

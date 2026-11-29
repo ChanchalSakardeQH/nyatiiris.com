@@ -1,7 +1,7 @@
 # Records in the Society's Google Drive
 
 Expense bills (photos, scans), monthly reports, every flat's documents and backup, correspondence, the library and
-**full backups of the whole database** are kept in the Society's own Google account (the Society's Gmail), in a
+**full backups of the whole database** are kept in the Society's own Google account, **iris.nyati.society@gmail.com**, in a
 private folder:
 
 ```
@@ -49,7 +49,7 @@ A small Google Apps Script, installed once in the Society's account, does this. 
 
 ## Install (once)
 
-Do all of this signed in as **the Society's Gmail** (use a private / incognito window if you have several accounts).
+Do all of this signed in as **iris.nyati.society@gmail.com** (use an InPrivate / incognito window if you have several accounts).
 
 1. **Give the Society's account access to the database.** Firebase console → the Society's project → ⚙ *Project
    settings* → *Users and permissions*. If the Society's Gmail is *Owner* or *Editor*, nothing to do. If not:

@@ -3,6 +3,14 @@
 The software version is shown at the foot of the accounts page (`SITE_VERSION` in `docs/assets/js/firebase.js`).
 Update this file and `DOCUMENTATION.md` with every change.
 
+## [1.0.2] – 2026-11-29
+
+- The Society's Gmail is **iris.nyati.society@gmail.com**: it owns the Firebase project `nyati-iris` (with chanchaljsakarde@gmail.com as
+  second Owner) and its Google Drive keeps all records (agreements, uploads, unit files, bills, backups).
+  `DEFAULT_SITE.society.email` set to it (shown as the Society's email; copy of agreement emails; reply-to).
+- SETUP.md: how to make it Owner, switch the support emails to it, install the Drive script as it, and a table of what
+  is kept where in its Drive. README and tools/drive-upload/README.md name it.
+
 ## [1.0.1] – 2026-11-29
 
 ### Set-up and documentation
@@ -12,6 +20,8 @@ Update this file and `DOCUMENTATION.md` with every change.
   removing GoDaddy's parked A record and forwarding, the four A / four AAAA records, the `www` CNAME, checking with
   `Resolve-DnsName`), HTTPS, Firebase, the first admin, the Society's Google Drive, the first day in the accounts and
   the monthly bills, with a troubleshooting table and a checklist.
+- SETUP.md Part 6: the Firebase project is created with chanchaljsakarde@gmail.com; the Society's Gmail is added as
+  a second Owner later (and must be before the Drive set-up).
 - No change to the website's behaviour.
 
 ## [1.0.0] – 2026-11-28
