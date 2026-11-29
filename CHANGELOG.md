@@ -3,6 +3,16 @@
 The software version is shown at the foot of the accounts page (`SITE_VERSION` in `docs/assets/js/firebase.js`).
 Update this file and `DOCUMENTATION.md` with every change.
 
+## [1.0.8] – 2026-11-29
+
+- **Library file** (`"format": "nyati-iris-library"`): library entries with each document inside the file. Settings →
+  *Restore from a file…* reads it like the other society's settings file, but no folder needs to be chosen: each ticked
+  document is uploaded from the file itself into Library/<category>, with its entry and searchable words.
+- First library file made: *Nyati IRIS library 2026-11-29.json*: 34 documents (Model Bye-laws, MCS Rules 1961, the
+  Election to Committee Rules 2014, and Appendices 1–29 with their form guides), 6.3 MB. The other society's own papers
+  were left out.
+- No Drive script or rules change.
+
 ## [1.0.7] – 2026-11-29
 
 - **Library import without sharing Drives.** The other society's documents are no longer copied from its Drive (the

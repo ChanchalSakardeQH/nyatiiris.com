@@ -74,9 +74,19 @@ export async function collectSettings(fb, { siteVersion, project, byName }) {
   return { format: SETTINGS_FORMAT, formatVersion: 1, siteVersion, project, exportedAt: new Date().toISOString(), by: byName || '', items };
 }
 
+/** 1.0.8: a library file: library entries only, each with its document inside (base64), ready to import. */
+export const LIBRARY_FILE_FORMAT = 'nyati-iris-library';
+
 export function checkSettingsFile(data) {
   if (!data || !Array.isArray(data.items)) throw new Error('This is not a website settings file.');
   if (data.format === SETTINGS_FORMAT) return data;
+  if (data.format === LIBRARY_FILE_FORMAT) {
+    const items = data.items.filter((i) => typeof i.path === 'string' && /^libraryDocs\/[A-Za-z0-9_-]{1,80}$/.test(i.path) && i.data?.title)
+      .map((i) => ({ path: i.path, data: { ...i.data, removed: false }, sub: Array.isArray(i.sub) ? i.sub : [], fileData: typeof i.fileData === 'string' ? i.fileData : '',
+        mentionsOther: OTHER_SOCIETY_WORDS.test(JSON.stringify(i.data)) }));
+    if (!items.length) throw new Error('This library file has no documents.');
+    return { format: SETTINGS_FORMAT, formatVersion: 1, exportedAt: data.createdAt || data.exportedAt, items, foreign: true, embedded: items.every((i) => !i.data.file || i.fileData) };
+  }
   const from = OTHER_SOCIETY_FORMATS[data.format];
   if (!from) throw new Error('This is not a website settings file.');
   // Another society's file: keep only its library entries.
@@ -134,7 +144,7 @@ export async function restoreSettings(fb, backup, paths, onStep, { adopt, who } 
         data = { ...data, addedBy: who?.uid || '', addedByName: who?.name || '', importedAt: new Date().toISOString() };
         if (data.file) {
           if (!adopt) throw new Error('The Society’s Google Drive isn’t connected.');
-          data.file = await adopt(data);
+          data.file = await adopt(data, it);
         }
       }
       await F.setDoc(F.doc(db, col, id), back(data));

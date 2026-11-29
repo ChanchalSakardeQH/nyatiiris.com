@@ -5231,7 +5231,7 @@ async function sbCompare(data, sourceName) {
   const nd = sbRows.filter((r) => r.status === 'different' || r.status === 'missing').length;
   $('#sb-c-title').textContent = sbFile.foreign ? `Library documents from another society’s settings file: ${sourceName}` : `Compare: ${sourceName}`;
   for (const r of sbRows) r.mentionsOther = Boolean(sbFile.items.find((b) => b.path === r.path)?.mentionsOther);
-  $('#sb-lib-files').hidden = !sbFile.foreign; sbLibFiles = new Map(); $('#sb-lib-status').textContent = '';
+  $('#sb-lib-files').hidden = !sbFile.foreign || Boolean(sbFile.embedded); sbLibFiles = new Map(); $('#sb-lib-status').textContent = '';
   $('#sb-c-note').textContent = sbFile.foreign
     ? `${sbFile.items.length} library document${sbFile.items.length === 1 ? '' : 's'} in the file. Only these are taken from it; nothing else in that file is read or kept. Tick those that apply to this Society.`
     : `Saved ${new Date(sbFile.exportedAt).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', day: '2-digit', month: '2-digit', year: 'numeric', hour: 'numeric', minute: '2-digit' })}${sbFile.by ? ` by ${sbFile.by}` : ''}, website version ${sbFile.siteVersion || '?'}${sbFile.project && sbFile.project !== PROJECT_ID ? `, from ANOTHER site (${sbFile.project})` : ''}. ${nd ? `${nd} item${nd === 1 ? '' : 's'} differ.` : 'Everything is the same as on the website now.'}`;
@@ -5296,9 +5296,14 @@ function wireSettingsBackup() {
       if (sbFile.foreign) {
         await loadDriveCfg(fb);
         if (!driveReady()) throw new Error('Connect the Society’s Google Drive first (Expenses → Set-up): the documents are saved in it.');
-        const need = pick.map((r) => sbFile.items.find((b) => b.path === r.path)).filter((b) => b?.data?.file);
+        const need = pick.map((r) => sbFile.items.find((b) => b.path === r.path)).filter((b) => b?.data?.file && !b.fileData);
         if (need.length && !sbLibFiles.size) throw new Error('Choose the downloaded Library folder first (above), so the documents’ files can be saved.');
-        adopt = async (d) => {
+        adopt = async (d, it) => {
+          if (it?.fileData) {   // a library file carries the document itself
+            if (!LIB_TYPES[d.file.mime]) throw new Error(`“${d.file.name}” is not a PDF, Word, Excel, text file or photo`);
+            return (await driveCall(fb, 'upload', { kind: 'library', category: d.category || 'Other', name: d.file.name, mimeType: d.file.mime, data: it.fileData,
+              note: [d.number, d.issuer].filter(Boolean).join(', ') })).file;
+          }
           const f = sbLibFind(d.file);
           if (!f) throw new Error(`“${d.file.name}” isn’t in the chosen folder`);
           const mime = LIB_TYPES[f.type] ? f.type : (Object.entries(LIB_TYPES).find(([, x]) => x === extOf(f.name))?.[0] || d.file.mime || '');

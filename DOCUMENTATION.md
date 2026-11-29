@@ -3,7 +3,7 @@
 **Society:** Nyati IRIS Co-operative Housing Society Ltd., S.No.3/3, Mohommadwadi, Hadapsar, Pune – 411060. Buildings: Bellis, Salvia and Yucca (114 flats).
 **Website:** https://nyatiiris.com
 **Accounts:** https://nyatiiris.com/admin.html
-**Software version:** see `CHANGELOG.md` (this document describes version 1.0.7).
+**Software version:** see `CHANGELOG.md` (this document describes version 1.0.8).
 
 This document explains what the system does, where the data lives, how every amount on a bill is calculated, who can see or change what, and how to answer common questions from members, auditors and the Registrar's office.
 
@@ -954,3 +954,11 @@ anything between the two Google Drives**:
    Library → <category>*, and the entry and its searchable words are added with you as *added by*.
 6. Delete the downloaded settings file and zip afterwards: the settings file also holds the other society's bank and
    rate details.
+
+### A ready-made library file
+
+A file in the format `nyati-iris-library` holds the library entries **and the documents themselves**. Settings →
+*Restore from a file…* → choose it → tick the documents → *Restore the ticked items*. No folder is needed. The first one,
+*Nyati IRIS library 2026-11-29.json*, has 34 documents: the Model Bye-laws, the MCS Rules 1961, the Election to
+Committee Rules 2014 and Appendices 1–29.
+
