@@ -3,6 +3,43 @@
 The software version is shown at the foot of the accounts page (`SITE_VERSION` in `docs/assets/js/firebase.js`).
 Update this file and `DOCUMENTATION.md` with every change.
 
+## [1.2.0] – 2026-12-01
+
+- **Tenant / licensee undertaking (Part B).** People who register as *Tenant / licensee* now accept the portal
+  agreement **plus** a separate Part B: the Tenant / Licensee Undertaking (6 sections, 20 clauses): registered leave and
+  licence agreement, police verification and occupant details before moving in; renewal submitted before expiry;
+  complete self-information; no nuisance; no garbage or dust thrown; careful water use and reporting leaks; no
+  sub-letting, other occupants, illegal activity or business; no smoking or drinking in common areas; parking as per
+  rules and not in others' spaces or on others' vehicles; no parties, events, religious or social functions or games in
+  common areas without permission; respect for committee and staff; no damage or structural alteration; recovery of
+  damage costs; maintenance paid on time (member stays liable); shifting notice and deposit as fixed by the General
+  Body; wet/dry segregation; garden and campus clean; gas safety; obeying the Society's rules. Tenants get their own
+  4-line declaration. Owners, family and caretakers see no change.
+- Accounts → Members → *Member portal agreement*: new **Part B** box (title, introduction, sections, closing), filled
+  with the draft; *Preview as a tenant*; *Put back the draft tenant undertaking*. Part B is saved with each published
+  version (`memberAgreementVersions/{v}.tenant`).
+- **Publish a new agreement version** for Part B to take effect (everyone re-accepts the new version).
+- **Drive script changed (`Code.gs`):** the PDF includes Part B for tenants; file name *… Tenant agreement v<n> …*;
+  email subject *Your portal agreement and tenant undertaking*. Paste the new `Code.gs`, then Deploy → Manage
+  deployments → edit → New version. No rules change.
+
+**What Part B covers.** All 20 of your points are in it, grouped into 6 sections:
+
+- Agreement, documents and information
+- Conduct and neighbours
+- Use of the flat and safety
+- Cleanliness, water and garbage
+- Vehicles and parking
+- Payments, damage and the Society's rules
+
+**Wording I made safer so it holds up under the bye-laws.** Please check that these suit you:
+
+- **Smoking, drinking, parties, religious or social events and games** are banned in the **common areas**, and events there need the committee's written permission. Inside their own flat, tenants only have to make sure they don't disturb others. A total ban inside the flat would be hard to enforce.
+- **Maintenance:** the tenant pays on time if their rent agreement says so, but the owner stays responsible to the Society for the flat's dues.
+- **Recovering damage costs:** the Society recovers the full cost from the tenant and the owner, after giving them a chance to explain, as the bye-laws require.
+- **Shifting deposit:** the amount is whatever the General Body fixes. I also added 48 hours' notice before shifting.
+- **Things I added:** police verification and an occupant details form before moving in, and a rule that tenants report changes within 7 days.
+
 ## [1.1.0] – 2026-11-29
 
 - **Colour themes.** Accounts → Website → *Look of the website*: Iris (purple, the new default for Nyati IRIS),

@@ -226,7 +226,7 @@ Tick each line. If anything differs from **Expected**, note the step and send a 
 ### Page start check
 | # | Do | Expected |
 |---|---|---|
-| 1 | After uploading, open the accounts page and press Ctrl + F5 | Accounts open; footer *Software version 1.1.0* |
+| 1 | After uploading, open the accounts page and press Ctrl + F5 | Accounts open; footer *Software version 1.2.0* |
 | 2 | (Test copy only) rename `assets/js/signin.js` on the test copy, open the accounts page, wait 12 s | *The page didn't start*, naming the missing file; rename it back |
 
 ### Activity trail — on the test copy
@@ -264,3 +264,13 @@ Tick each line. If anything differs from **Expected**, note the step and send a 
 - **To stop testing:** remove `testFirebaseConfig` from `firebase-config.js`; nothing else changes.
 
 Check the project name in the Firebase console header before deleting anything: **nyatiiris-test**, never the real project.
+
+## Tenant / licensee undertaking (1.2.0)
+
+| # | Do this | Expect |
+|---|---|---|
+| 1 | Accounts → Members → Member portal agreement → *Preview as a tenant* | Agreement, then *Part B: Tenant / Licensee Undertaking* with clauses numbered after the agreement's |
+| 2 | *Preview* (as owner) | No Part B |
+| 3 | Publish a new version, sign in as a user registered as *Tenant / licensee* | Part B shown; 4-line tenant declaration |
+| 4 | Accept | PDF *Yucca 1101 Tenant agreement v<n> – <name>* in the unit's Agreements folder includes Part B; email *Your portal agreement and tenant undertaking* reaches the Society's inbox (held) |
+| 5 | Sign in as an owner | Ordinary agreement and declaration, no Part B |

@@ -379,6 +379,7 @@ details.glossary summary { cursor: pointer; font-weight: 600; }
 /* 3.13: member portal agreement and the unit's documents */
 .agreement-doc { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.2rem 1.4rem; max-height: 60vh; overflow-y: auto; margin: 1rem 0; line-height: 1.55; }
 .agreement-doc h1 { font-size: 1.3rem; margin-top: 0; }
+.agreement-doc h1.part-b { margin-top: 1.8rem; padding-top: 1rem; border-top: 2px solid var(--line); }
 .agreement-doc h2 { font-size: 1.02rem; margin: 1.2rem 0 .4rem; }
 .agreement-doc .clause { margin: .35rem 0; }
 .agreement-doc .clause-no { font-weight: 700; margin-right: .3rem; }

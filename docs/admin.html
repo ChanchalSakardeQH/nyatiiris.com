@@ -939,9 +939,18 @@
           <label>Introduction (blank line between paragraphs)<textarea name="intro" rows="5"></textarea></label>
           <label>Sections: a line starting with ## is a heading; every other line is a clause<textarea name="body" rows="18" class="mono"></textarea></label>
           <label>Closing statement<textarea name="closing" rows="3"></textarea></label>
+          <fieldset class="charges"><legend>Part B: Tenant / licensee undertaking</legend>
+            <p class="small-note">Added after the agreement above, and accepted instead of the member’s declaration, only by people who registered as <strong>Tenant / licensee</strong>. Owners, family and caretakers see only the agreement above. Leave the sections empty to have no Part B.</p>
+            <label>Title<input type="text" name="t_title" maxlength="140"></label>
+            <label>Introduction (blank line between paragraphs)<textarea name="t_intro" rows="4"></textarea></label>
+            <label>Sections: a line starting with ## is a heading; every other line is a clause<textarea name="t_body" rows="16" class="mono"></textarea></label>
+            <label>Closing statement<textarea name="t_closing" rows="3"></textarea></label>
+            <button class="btn btn-small" type="button" id="ma-tenant-reset">Put back the draft tenant undertaking</button>
+          </fieldset>
           <p class="form-msg" role="alert"></p>
           <div class="form-actions">
             <button class="btn" type="button" id="ma-preview">Preview</button>
+            <button class="btn" type="button" id="ma-preview-tenant">Preview as a tenant</button>
             <button class="btn btn-primary" type="submit" id="ma-publish">Publish</button>
             <button class="btn" type="button" id="ma-reset">Start again from the draft</button>
             <button class="btn" type="button" id="ma-dues">Add the section on dues of the unit (arrears, earlier NOC, 10-day reconciliation)</button>
@@ -1820,7 +1829,7 @@
         <div class="form-actions"><button class="btn btn-primary" type="submit">Save details</button></div>
       </form>
     </section>
-    <p class="muted mt" id="version-note">Software version 1.1.0</p>
+    <p class="muted mt" id="version-note">Software version 1.2.0</p>
   </main>
 
   <script src="assets/js/startcheck.js"></script>

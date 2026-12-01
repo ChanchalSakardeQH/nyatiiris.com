@@ -214,6 +214,83 @@ export const DEFAULT_MEMBER_AGREEMENT = {
   "closing": "I confirm that I have read and understood this Member Portal Use Agreement and Undertaking and agree to comply with its terms while using the Portal. I understand that the Portal is an additional digital facility and that my rights and obligations under the Maharashtra Co-operative Societies Act, 1960, the Rules, the registered bye-laws and the lawful resolutions of the Society are not affected. I understand that the Society may use and process my personal data for legitimate Society functions in accordance with the Member Privacy Notice and applicable law. Where I am not the member of the unit, I accept this Agreement for my own use of the Portal, and the member remains responsible for the member’s obligations."
 };
 
+/**
+ * 1.2.0: Part B for tenants / licensees: their own undertaking (documents, renewal, conduct, cleanliness, parking,
+ * damage …), added after the portal agreement when the user registered as a tenant. Published with the agreement
+ * (memberAgreementVersions/<n>.tenant) and edited in Members → Member portal agreement. Draft: have it checked by the
+ * Society's advocate and adapt it to the Society's own rules before publishing.
+ */
+export const TENANT_RELATIONS = ['tenant'];
+export const isTenantRelation = (r) => TENANT_RELATIONS.includes(r);
+export const DEFAULT_TENANT_UNDERTAKING = {
+  "title": "Tenant / Licensee Undertaking",
+  "intro": [
+    "This Undertaking is given to Nyati IRIS Co-operative Housing Society Ltd. by a tenant or licensee (“Licensee”) who stays in a flat of the Society under a leave and licence agreement with the member (owner) of that flat. It forms Part B of the Licensee’s portal agreement and applies to the Licensee and to every person staying with the Licensee.",
+    "It does not replace the member’s own obligations to the Society. Under the Society’s bye-laws the member remains responsible to the Society for the flat, its dues and the conduct of its occupants."
+  ],
+  "sections": [
+    {
+      "heading": "Agreement, documents and information",
+      "clauses": [
+        "Before moving in, the Licensee shall submit to the Society a copy of the registered leave and licence agreement, proof of police verification (tenant information submitted to the police), a photo identity proof, and the occupant details form listing every person who will stay in the flat.",
+        "The Licensee shall submit the renewed or new registered agreement to the Society before the current agreement ends, without fail. If the agreement is not renewed, the Licensee shall vacate the flat when it ends and inform the Society.",
+        "The Licensee shall give complete and true information about himself or herself and every occupant (name, permanent address, identity proof, mobile number, email, vehicle numbers, place of work or business, and an emergency contact), shall sign the occupant details form, and shall inform the Society of any change within 7 days.",
+        "Before shifting household goods in or out, the Licensee shall inform the Society in writing at least 48 hours in advance, shift only during the hours fixed by the Society, and pay any refundable shifting deposit or charge fixed by the General Body, which is returned after checking that no common property was damaged."
+      ]
+    },
+    {
+      "heading": "Conduct and neighbours",
+      "clauses": [
+        "The Licensee and every occupant and visitor shall not cause nuisance, noise or annoyance to other residents, and shall keep music, television and gatherings at a low volume, especially between 10 pm and 6 am.",
+        "No party, function, gathering, social, cultural or religious event, or game shall be held in the Society’s common areas (entrance lobbies, staircases, lifts, parking, terrace, garden or open spaces) without the Managing Committee’s prior written permission, and then only as permitted. Any private gathering inside the flat shall not disturb other residents.",
+        "The Licensee shall not smoke, consume alcohol or use any intoxicant in the lifts, lobbies, staircases, parking, terrace, garden or any other common area of the Society.",
+        "The Licensee shall treat the members of the Managing Committee, the Society’s staff, security and service personnel with respect, and shall not abuse, threaten or obstruct them in their work. Any complaint shall be made to the Society in writing."
+      ]
+    },
+    {
+      "heading": "Use of the flat and safety",
+      "clauses": [
+        "The flat shall be used only as a residence for the persons named in the occupant details form. The Licensee shall not sub-let or share the flat, allow any other person to stay in it, allow any unlawful or immoral activity in it, or carry on any business or commercial activity from it.",
+        "The Licensee shall not damage the flat or the Society’s property, and shall not make any alteration to the structure of the flat or the building (walls, columns, beams, slabs, balconies, ducts, plumbing, drainage, electrical risers, elevation or common areas).",
+        "The Licensee shall use the piped gas or gas cylinders safely, shall not tamper with the gas pipeline, meter or valves, shall keep the valve closed when the flat is left unattended, and shall report any gas leak at once to the gas supplier’s emergency number and to the Society."
+      ]
+    },
+    {
+      "heading": "Cleanliness, water and garbage",
+      "clauses": [
+        "The Licensee shall not throw garbage, dust, waste, food, cigarette ends or any other material from windows or balconies, or leave it in staircases, lobbies, parking or any other common area.",
+        "The Licensee shall segregate wet, dry and sanitary or hazardous waste and hand it over to the Society’s housekeeping at the times fixed by the Society.",
+        "The Licensee shall help keep the garden, plants and common areas clean, and shall not damage or remove plants or garden fittings.",
+        "The Licensee shall use water carefully and only for genuine needs, and shall inform the Society and the flat’s owner promptly of any leakage in taps, pipes, flushes or tanks, and allow its repair."
+      ]
+    },
+    {
+      "heading": "Vehicles and parking",
+      "clauses": [
+        "The Licensee shall park vehicles only in the parking allotted to the flat, as per the Society’s parking rules, shall register the vehicle numbers with the Society, and shall display the Society’s parking sticker where one is issued.",
+        "The Licensee and visitors shall not park in, block or use another member’s parking space, and shall not sit on, lean on or tamper with other members’ vehicles. Visitors’ vehicles shall be parked only where the Society allows."
+      ]
+    },
+    {
+      "heading": "Payments, damage and the Society’s rules",
+      "clauses": [
+        "Where the leave and licence agreement makes the Licensee responsible for them, the Licensee shall pay the flat’s maintenance bills to the Society by the due date. The member remains liable to the Society for all dues of the flat, including non-occupancy charges.",
+        "If the Licensee, any occupant, visitor, worker or mover damages the Society’s property or common areas, the Society may recover the full cost of repair or replacement from the Licensee and the member, after informing them and giving them an opportunity to explain, as provided in the bye-laws.",
+        "The Licensee and every occupant shall obey the Society’s registered bye-laws, rules and the resolutions of the General Body and the Managing Committee in force from time to time. A breach may be reported to the member, and the Society may take any action open to it under the bye-laws and the law, including informing the police where required."
+      ]
+    }
+  ],
+  "closing": "I, the Licensee, confirm that I have read and understood this Tenant / Licensee Undertaking, that the information I have given is true and complete, and that I and every person staying with me will abide by it. I understand that the member (owner) of the flat remains responsible to the Society under its bye-laws."
+};
+export const TENANT_DECLARATION = [
+  'I have read the whole agreement, including Part B, the Tenant / Licensee Undertaking, and I accept it.',
+  'I have submitted, or will submit within 7 days, the registered leave and licence agreement, police verification and occupant details, and I will submit every renewal before the current agreement ends.',
+  'I and everyone staying with me will follow the Society’s rules, keep the premises clean, respect the residents, committee and staff, and not disturb other residents.',
+  'I consent to the Society keeping and using my personal data and documents as described in the agreement.'
+];
+/** The Part B to show for this user: the version's own, if it has one and the user is a tenant. */
+export const tenantPartFor = (ag, relation) => (isTenantRelation(relation) && ag?.tenant?.sections?.length ? ag.tenant : null);
+
 export const RELATION_TEXT = { owner: 'Owner (member)', jointOwner: 'Joint owner / associate member', family: 'Family member of the owner', tenant: 'Tenant / licensee', caretaker: 'Caretaker / authorised person' };
 
 /** Editor text: "## Heading" lines start a section; every other non-empty line is a clause. */
@@ -246,6 +323,10 @@ export function agreementHTML(ag, person = {}, accepted = null) {
       Unit ${esc(person.unit || '')}${person.email ? ` · ${esc(person.email)}` : ''}${person.mobile ? ` · +91 ${esc(person.mobile)}` : ''}</p>
     ${(ag.sections || []).map((s) => { n++; let c = 0; return `<h2>${n}. ${esc(s.heading)}</h2>${s.clauses.map((cl) => `<p class="clause"><span class="clause-no">${n}.${++c}</span> ${esc(cl)}</p>`).join('')}`; }).join('')}
     <p><strong>${esc(ag.closing || '')}</strong></p>
+    ${(() => { const t = tenantPartFor(ag, person.relation); if (!t) return '';
+      return `<h1 class="part-b">Part B: ${esc(t.title)}</h1>${(t.intro || []).map((p) => `<p>${esc(p)}</p>`).join('')}
+      ${t.sections.map((s) => { n++; let c = 0; return `<h2>${n}. ${esc(s.heading)}</h2>${s.clauses.map((cl) => `<p class="clause"><span class="clause-no">${n}.${++c}</span> ${esc(cl)}</p>`).join('')}`; }).join('')}
+      <p><strong>${esc(t.closing || '')}</strong></p>`; })()}
     ${accepted ? `<p class="meta-line"><strong>Accepted electronically</strong> by ${esc(accepted.signedName)} (${esc(person.email || '')}) on ${esc(accepted.when)}, version ${esc(ag.version)}.</p>` : ''}`;
 }
 
@@ -256,7 +337,8 @@ export function agreementHTML(ag, person = {}, accepted = null) {
  */
 /** The declaration shown above the signature: with the dues line when the agreement has the dues section (3.33). */
 export const DUES_DECLARATION = `I accept that the dues of my unit shown in the Society’s books, including arrears of earlier periods or of a previous owner, may be recovered on a detailed bill or statement, and that I may dispute any entry with proof within ${DUES_DAYS} days so that proven errors are corrected.`;
-export function declarationFor(ag) {
+export function declarationFor(ag, relation) {
+  if (tenantPartFor(ag, relation)) return [...TENANT_DECLARATION];
   const has = (ag?.sections || []).some((x) => /^Dues of the unit/i.test(x.heading || ''));
   return has ? [MEMBER_DECLARATION[0], MEMBER_DECLARATION[1], DUES_DECLARATION, ...MEMBER_DECLARATION.slice(2)] : [...MEMBER_DECLARATION];
 }
